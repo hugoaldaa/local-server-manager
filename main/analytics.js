@@ -2,7 +2,7 @@ const { app, ipcMain } = require('electron')
 const os = require('os')
 const crypto = require('crypto')
 const https = require('https')
-const { analyticsStore, settingsStore } = require('./stores')
+const { analyticsStore } = require('./stores')
 
 // Genera un ID anónimo único por instalación (nunca contiene datos personales)
 function getInstallId() {
@@ -28,16 +28,12 @@ function trackEvent(event, data = {}) {
     data,
     timestamp: Date.now()
   }
-  const endpoint = settingsStore.get('analyticsEndpoint')
-  if (endpoint) {
-    sendAnalyticsPayload(endpoint, payload)
-  } else {
-    // Guarda los últimos 500 eventos localmente para revisión
-    const events = analyticsStore.get('events') || []
-    events.push(payload)
-    if (events.length > 500) events.splice(0, events.length - 500)
-    analyticsStore.set('events', events)
-  }
+  // No se permite endpoint remoto configurable desde datos importados/config.
+  // Los eventos se guardan solo localmente para revisi?n del usuario.
+  const events = analyticsStore.get('events') || []
+  events.push(payload)
+  if (events.length > 500) events.splice(0, events.length - 500)
+  analyticsStore.set('events', events)
 }
 
 function sendAnalyticsPayload(endpoint, payload) {

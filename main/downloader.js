@@ -169,9 +169,16 @@ function defaultServersRoot() {
 }
 
 function resolveJava(cfg) {
-  if (isStr(cfg.javaPath) && cfg.javaPath) return cfg.javaPath
+  if (isStr(cfg.javaPath) && cfg.javaPath) {
+    if (!isValidJavaPath(cfg.javaPath)) throw new Error('La ruta de Java no es válida. Usa "java" o una ruta absoluta a java/java.exe.')
+    return cfg.javaPath
+  }
   const pref = settingsStore.get('defaultJava')
-  return isStr(pref) && pref ? pref : 'java'
+  if (isStr(pref) && pref) {
+    if (!isValidJavaPath(pref)) throw new Error('La ruta de Java por defecto no es válida. Revisa Ajustes > Servidores.')
+    return pref
+  }
+  return 'java'
 }
 
 async function installForge(cfg, versionId, finalDir, emit, ctrl) {
@@ -372,7 +379,9 @@ function registerDownloadsIpc() {
         color: input.color,
         minRam: input.minRam,
         maxRam: input.maxRam,
-        javaPath: isValidJavaPath(input.javaPath) && input.javaPath ? input.javaPath : null,
+        javaPath: isStr(input.javaPath) && input.javaPath
+          ? (isValidJavaPath(input.javaPath) ? input.javaPath : (() => { throw new Error('La ruta de Java no es válida. Usa "java" o una ruta absoluta a java/java.exe.') })())
+          : null,
         extraArgs: cleanText(String(input.extraArgs || ''), 512)
       }
       return await installServer(cfg)

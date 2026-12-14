@@ -384,6 +384,43 @@ function exportAll(options = {}) {
   return result
 }
 
+function isAllowedImportSettingKey(key) {
+  if (typeof key !== 'string' || !key) return false
+  if (key.startsWith('server_')) return true
+  const allowed = new Set([
+    'backupDir','backupKeep','backupLevel','theme','lang','defaultServerDir','closeToTray','startOnBoot','uiScale',
+    'defaultRam','defaultJava','defaultJvmArgs','autoEula','retentionSamples','retentionEvents',
+    'notifyServer','notifyPlayers','notifyBackups',
+    'emailEnabled','emailHost','emailPort','emailSecure','emailUser','emailPass','emailFrom','emailTo',
+    'emailNotifyServer','emailNotifyBackups','emailNotifyPlayers'
+  ])
+  return allowed.has(key)
+}
+
+function sanitizeImportSettingsRows(rows) {
+  const { isValidJavaPath } = require('./validate')
+  return rows
+    .filter(row => row && typeof row.key === 'string' && isAllowedImportSettingKey(row.key))
+    .map(row => {
+      if (row.key === 'defaultJava') {
+        let v = ''
+        try { v = JSON.parse(row.value) } catch (_) { v = '' }
+        if (typeof v !== 'string' || (v && !isValidJavaPath(v))) return { ...row, value: JSON.stringify('') }
+        return { ...row, value: JSON.stringify(v) }
+      }
+      if (row.key.startsWith('server_')) {
+        try {
+          const obj = JSON.parse(row.value)
+          if (obj && typeof obj === 'object' && !Array.isArray(obj) && typeof obj.javaPath === 'string' && obj.javaPath && !isValidJavaPath(obj.javaPath)) {
+            obj.javaPath = null
+            return { ...row, value: JSON.stringify(obj) }
+          }
+        } catch (_) {}
+      }
+      return row
+    })
+}
+
 function importAll(payload) {
   // Se aceptan exportaciones v1 (sin tabla notificaciones): las filas ausentes
   // simplemente se omiten y la tabla queda vac?a.
@@ -439,6 +476,28 @@ function importAll(payload) {
     if (rows.length > maxRowsByTable[table]) throw new Error('Archivo de backup no compatible')
     for (const row of rows) {
       if (!row || typeof row !== 'object' || Array.isArray(row)) throw new Error('Archivo de backup no compatible')
+    }
+  }
+  if (Array.isArray(payload.settings)) payload = { ...payload, settings: sanitizeImportSettingsRows(payload.settings) }
+  if (Array.isArray(payload.meta)) {
+    const allowedMeta = new Set(['schemaVersion', 'installId', 'firstSeen', 'analyticsEnabled', 'lastCrash'])
+    payload = { ...payload, meta: payload.meta.filter(r => r && typeof r.key === 'string' && allowedMeta.has(r.key)) }
+  }
+  if (Array.isArray(payload.servers)) {
+    const { isValidJavaPath } = require('./validate')
+    payload = {
+      ...payload,
+      servers: payload.servers.map(row => {
+        if (!row || typeof row.data !== 'string') return row
+        try {
+          const data = JSON.parse(row.data)
+          if (data && typeof data === 'object' && !Array.isArray(data) && typeof data.javaPath === 'string' && data.javaPath && !isValidJavaPath(data.javaPath)) {
+            data.javaPath = null
+            return { ...row, data: JSON.stringify(data) }
+          }
+        } catch (_) {}
+        return row
+      })
     }
   }
   const backupFile = dbPath() + '.import-backup'

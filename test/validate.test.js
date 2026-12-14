@@ -38,10 +38,16 @@ test('isValidJavaPath distingue comando, ruta absoluta y relativa', () => {
   assert.equal(isValidJavaPath(''), true)
   assert.equal(isValidJavaPath(null), true)
   assert.equal(isValidJavaPath('java'), true)
+  assert.equal(isValidJavaPath('javaw'), true)
   assert.equal(isValidJavaPath('java.exe'), true)
+  assert.equal(isValidJavaPath('javaw.exe'), true)
   assert.equal(isValidJavaPath('bin/java'), false) // relativa con separador
   const abs = path.resolve('java')
   assert.equal(isValidJavaPath(abs), true) // absoluta
+  assert.equal(isValidJavaPath(path.resolve('java.exe')), true)
+  assert.equal(isValidJavaPath(path.resolve('cmd.exe')), false)
+  assert.equal(isValidJavaPath(path.resolve('powershell.exe')), false)
+  assert.equal(isValidJavaPath('/usr/bin/python3'), false)
 })
 
 test('isInsideDir evita escapes fuera del padre', () => {

@@ -137,7 +137,8 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
   // Si no se conoce la versión (servidor importado a mano), se conserva el requisito de Java 17+.
   const requiredJava = mcVersion ? minJavaFor(mcVersion) || 17 : 17
 
-  const java = isStr(javaPath) ? javaPath : 'java'
+  const java = isStr(javaPath) && javaPath ? javaPath : 'java'
+  if (!isValidJavaPath(java)) return { ok: false, error: 'La ruta de Java no es válida. Usa "java" o una ruta absoluta a java/java.exe.' }
   const ver = await detectJavaVersion(java)
   if (!ver) return { ok: false, error: `No se pudo ejecutar "${java} -version". Instala Java ${requiredJava}+ o corrige la ruta de Java.` }
   if (ver.major < requiredJava) {
@@ -583,9 +584,7 @@ function registerServersIpc() {
   // Validación de Java para la UI (diagnóstico / formulario de servidores)
   ipcMain.handle('java:check', async (_, p) => {
     const target = isStr(p) && p ? p : 'java'
-    if (!isValidJavaPath(target)) return { ok: false, error: 'Ruta de Java no válida' }
-    const base = path.basename(target).toLowerCase()
-    if (base !== 'java' && base !== 'java.exe') return { ok: false, error: 'El ejecutable debe ser java' }
+    if (!isValidJavaPath(target)) return { ok: false, error: 'La ruta de Java no es válida. Usa "java" o una ruta absoluta a java/java.exe.' }
     const ver = await detectJavaVersion(target)
     return ver ? { ok: true, path: target, ...ver } : { ok: false, path: target, error: 'No se pudo detectar la versión' }
   })

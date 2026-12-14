@@ -150,12 +150,21 @@ function cleanText(v, maxLen) {
     .slice(0, maxLen)
 }
 
-// javaPath: nombre de comando simple (java) o ruta absoluta válida
+// javaPath: comando simple (java/javaw) o ruta absoluta a un ejecutable de Java.
+// Se restringe el basename para evitar ejecutar binarios arbitrarios.
+function isJavaExecutableName(name) {
+  const base = String(name || '').toLowerCase();
+  return base === 'java' || base === 'java.exe' || base === 'javaw' || base === 'javaw.exe';
+}
+
 function isValidJavaPath(p) {
-  if (p === null || p === undefined || p === '') return true
-  if (!isStr(p)) return false
-  if (p.includes('/') || p.includes('\\')) return path.isAbsolute(p)
-  return /^[A-Za-z0-9._-]+$/.test(p)
+  if (p === null || p === undefined || p === '') return true;
+  if (!isStr(p)) return false;
+  if (p.includes('/') || p.includes('\\')) {
+    if (!path.isAbsolute(p)) return false;
+    return isJavaExecutableName(path.basename(p));
+  }
+  return isJavaExecutableName(p);
 }
 
 function isPlainObject(v) {
@@ -177,5 +186,6 @@ module.exports = {
   cleanText,
   isValidJavaPath,
   isPlainObject,
-  isInsideDir
+  isInsideDir,
+  isJavaExecutableName
 }

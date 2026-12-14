@@ -100,6 +100,18 @@ ipcMain.handle('data:importFile', async () => {
     const stat = fs.statSync(filePath)
     if (!stat.isFile()) return { ok: false, error: 'Archivo no v?lido' }
     if (stat.size > MAX_IMPORT_BYTES) return { ok: false, error: 'El archivo de backup es demasiado grande' }
+
+    const confirm = await dialog.showMessageBox(getMainWindow(), {
+      type: 'warning',
+      buttons: ['Cancelar', 'Importar y reemplazar'],
+      defaultId: 0,
+      cancelId: 0,
+      title: 'Importar datos de la app',
+      message: 'Importar reemplazar? los datos actuales de la app.',
+      detail: 'Se recomienda exportar antes una copia de seguridad. Solo importa archivos en los que conf?es.'
+    })
+    if (confirm.response !== 1) return { ok: false, canceled: true }
+
     const raw = fs.readFileSync(filePath, 'utf8')
     const payload = JSON.parse(raw)
     if (!isPlainObject(payload)) return { ok: false, error: 'Archivo de backup no compatible' }
@@ -204,8 +216,10 @@ ipcMain.handle('prefs:set', (_, { key, value } = {}) => {
     return { ok: true }
   }
   if (key === 'defaultJava') {
-    if (value !== null && !isStr(value)) return { ok: false, error: 'Ruta no válida' }
-    settingsStore.set('defaultJava', value || '')
+    if (value !== null && value !== undefined && value !== '' && !isStr(value)) return { ok: false, error: 'Ruta no válida' }
+    const v = typeof value === 'string' ? value.trim() : (value || '')
+    if (v && !require('./validate').isValidJavaPath(v)) return { ok: false, error: 'La ruta de Java no es válida. Usa "java" o una ruta absoluta a java/java.exe.' }
+    settingsStore.set('defaultJava', v)
     return { ok: true }
   }
   if (key === 'defaultJvmArgs') {

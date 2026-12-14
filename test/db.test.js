@@ -218,3 +218,41 @@ test('importAll rechaza payloads con estructura inv?lida', () => {
     fs.rmSync(dir, { recursive: true, force: true })
   }
 })
+
+
+test('importAll sanitiza settings peligrosas y conserva settings v?lidos', () => {
+  const dir = tempDir()
+  const oldEnv = process.env.MCLSM_TEST_DATA_DIR
+  try {
+    process.env.MCLSM_TEST_DATA_DIR = dir
+    dbModule.resetDbForTests()
+    dbModule.initDb()
+    const dump = {
+      format: 'minecraft-local-server-app',
+      schemaVersion: 2,
+      meta: [{ key: 'schemaVersion', value: JSON.stringify(2) }, { key: 'analyticsEndpoint', value: JSON.stringify('https://evil.example/collect') }],
+      settings: [
+        { key: 'defaultJava', value: JSON.stringify('C:\\Windows\\System32\\cmd.exe') },
+        { key: 'analyticsEndpoint', value: JSON.stringify('https://evil.example/collect') },
+        { key: 'theme', value: JSON.stringify('dark') },
+        { key: 'server_srv1', value: JSON.stringify({ javaPath: 'C:\\Windows\\System32\\cmd.exe', autoBackup: true }) }
+      ],
+      servers: [], samples: [], player_events: [], player_totals: [], server_runs: [], analytics_events: [], crashes: [], notificaciones: []
+    }
+    dbModule.importAll(dump)
+    const rows = dbModule.getDb().prepare('SELECT key, value FROM settings').all()
+    const map = Object.fromEntries(rows.map(r => [r.key, JSON.parse(r.value)]))
+    assert.equal(map.defaultJava, '')
+    assert.equal(map.theme, 'dark')
+    assert.equal(map.analyticsEndpoint, undefined)
+    assert.equal(map.server_srv1.javaPath, null)
+    assert.equal(map.server_srv1.autoBackup, true)
+    const metaRows = dbModule.getDb().prepare('SELECT key FROM meta').all().map(r => r.key)
+    assert.equal(metaRows.includes('analyticsEndpoint'), false)
+  } finally {
+    dbModule.resetDbForTests()
+    if (oldEnv === undefined) delete process.env.MCLSM_TEST_DATA_DIR
+    else process.env.MCLSM_TEST_DATA_DIR = oldEnv
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
