@@ -4,6 +4,33 @@ Historial de versiones de **Minecraft Local Server Manager**, reconstruido a par
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.7.4 - Harden Java path validation and backup import handling (2026-12-14)
+
+### Añadido
+
+- Validación estricta de ejecutable Java (java, javaw, java.exe, javaw.exe) para rutas/comandos de Java, con rechazo de binarios no relacionados.
+- Confirmación explícita en la importación de datos desde archivo antes de reemplazar la información actual de la aplicación.
+- Saneado de datos importados (copia de seguridad) con lista permitida de claves de settings/meta y normalización de rutas Java inválidas en ajustes y servidores.
+- Prueba automatizada que verifica el saneado de ajustes peligrosos durante la importación y la conservación de ajustes válidos.
+
+### Corregido
+
+- Vulnerabilidad de ejecución local de binarios arbitrarios al permitir rutas javaPath no válidas (por configuración o datos importados) en comprobación/arranque/instalación.
+- Riesgo de inyección de configuración maliciosa mediante archivos de importación (p. ej. rutas Java peligrosas o endpoint remoto de analítica).
+- Falta de confirmación de seguridad al importar un archivo de datos que reemplaza el estado actual de la aplicación.
+
+### Cambios
+
+- La comprobación/arranque de servidores y la instalación de Forge ahora validan la ruta de Java antes de ejecutar procesos.
+- La preferencia defaultJava ahora se valida al guardarse desde ajustes.
+- La importación de copias de seguridad ahora ignora claves no permitidas (incluyendo endpoint remoto de analítica) y limpia rutas Java inválidas en defaultJava, configuraciones por servidor y registros de servidores.
+- La analítica pasa a guardarse solo en local cuando hay consentimiento; se elimina el uso de un endpoint remoto configurable desde datos/configuración.
+
+### Otros
+
+- Verificación ejecutada: npm test -- test/validate.test.js test/db.test.js (15 pruebas aprobadas), npm run lint (sin errores) y node --test (119 pruebas aprobadas, 0 fallos).
+- Recomendaciones pendientes (no implementadas en este cambio): restringir más la apertura de .zip en shell:openPath a nombres/patrones de backups generados por la app, y revisar si se mantiene la IPC de diagnóstico notificaciones:insert en builds de producción.
+
 ## v2.7.3 - Fix mojibake in UI by restoring UTF-8 encoding (2026-12-11)
 
 ### Corregido
