@@ -77,7 +77,7 @@
     "appx": {
       "applicationId": "MinecraftLocalServerManager",
       "identityName": "hugoaldaa.MinecraftLocalServerManager",
-      "publisher": "CN=ms",
+      "publisher": "CN=CA5C804E-7890-44AE-843D-9BDDCA65DEFD",
       "publisherDisplayName": "hugoaldaa",
       "displayName": "Minecraft Local Server Manager",
       "languages": [
