@@ -24,7 +24,7 @@ const { registerNotificacionesIpc } = require('./notificaciones')
 const { sendTestEmail } = require('./email')
 const { isPlainObject, isStr, cleanText } = require('./validate')
 
-// ─── Registro de IPC ────────────────────────────────────────────────────────
+// â”€â”€â”€ Registro de IPC â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 registerServersIpc()
 registerPropertiesIpc()
 registerBackupsIpc()
@@ -47,7 +47,7 @@ ipcMain.handle('app:info', () => ({
 }))
 ipcMain.handle('security:status', () => ({ ok: true, secrets: getSensitiveSettingStatus() }))
 
-// Exportación/importación global: archivos que el usuario descarga o carga
+// ExportaciÃ³n/importaciÃ³n global: archivos que el usuario descarga o carga
 // expresamente. No intervienen en el arranque ni en la persistencia interna.
 const MAX_IMPORT_BYTES = 20 * 1024 * 1024
 
@@ -77,7 +77,7 @@ ipcMain.handle('data:exportFile', async (_, opts = {}) => {
   const stamp = new Date().toISOString().slice(0, 10)
   const { canceled, filePath } = await dialog.showSaveDialog(getMainWindow(), {
     title: 'Exportar datos de la app',
-    defaultPath: `minecraft-local-server-app-${stamp}.json`,
+    defaultPath: `local-server-manager-${stamp}.json`,
     filters: [{ name: 'JSON', extensions: ['json'] }]
   })
   if (canceled || !filePath) return { ok: false, canceled: true }
@@ -122,7 +122,7 @@ ipcMain.handle('data:importFile', async () => {
   }
 })
 
-// ─── Preferencias globales (Ajustes) ────────────────────────────────────────
+// â”€â”€â”€ Preferencias globales (Ajustes) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const PREF_KEYS = [
   'backupDir',
   'backupKeep',
@@ -159,15 +159,15 @@ ipcMain.handle('prefs:get', (_, key) => (PREF_KEYS.includes(key) ? settingsStore
 ipcMain.handle('prefs:set', (_, { key, value } = {}) => {
   if (!PREF_KEYS.includes(key)) return { ok: false, error: 'Preferencia no permitida' }
   if (key === 'theme') {
-    if (value !== 'dark' && value !== 'light') return { ok: false, error: 'Tema no válido' }
+    if (value !== 'dark' && value !== 'light') return { ok: false, error: 'Tema no vÃ¡lido' }
     settingsStore.set('theme', value)
     applyWindowTheme()
     return { ok: true }
   }
   if (key === 'lang') {
-    if (value !== 'es' && value !== 'en') return { ok: false, error: 'Idioma no válido' }
+    if (value !== 'es' && value !== 'en') return { ok: false, error: 'Idioma no vÃ¡lido' }
     settingsStore.set('lang', value)
-    updateTrayLang() // el menú de bandeja se traduce con el idioma guardado
+    updateTrayLang() // el menÃº de bandeja se traduce con el idioma guardado
     return { ok: true }
   }
   if (
@@ -182,90 +182,90 @@ ipcMain.handle('prefs:set', (_, { key, value } = {}) => {
     key === 'emailNotifyBackups' ||
     key === 'emailNotifyPlayers'
   ) {
-    if (typeof value !== 'boolean') return { ok: false, error: 'Valor no válido' }
+    if (typeof value !== 'boolean') return { ok: false, error: 'Valor no vÃ¡lido' }
     settingsStore.set(key, value)
     if (key === 'closeToTray')
       syncTray() // crea o elimina el icono de bandeja
     else if (key === 'startOnBoot' && app.isPackaged && !process.windowsStore) {
-      // En AppX/MSIX el arranque automático se declara en el manifiesto
+      // En AppX/MSIX el arranque automÃ¡tico se declara en el manifiesto
       // (startupTask), no con la clave Run del registro.
       try {
         app.setLoginItemSettings({ openAtLogin: value, path: process.execPath })
       } catch (err) {
-        console.error('No se pudo configurar el inicio automático:', err?.message || err)
+        console.error('No se pudo configurar el inicio automÃ¡tico:', err?.message || err)
       }
     }
     // En desarrollo el ejecutable es electron.exe: no se registra nada
     return { ok: true, ...(key === 'startOnBoot' ? { applied: app.isPackaged && !process.windowsStore } : {}) }
   }
   if (key === 'backupKeep') {
-    // 0 = sin límite
-    if (![0, 5, 10, 20, 50].includes(value)) return { ok: false, error: 'Valor no válido' }
+    // 0 = sin lÃ­mite
+    if (![0, 5, 10, 20, 50].includes(value)) return { ok: false, error: 'Valor no vÃ¡lido' }
     settingsStore.set('backupKeep', value)
     return { ok: true }
   }
   if (key === 'backupLevel') {
-    if (!Number.isInteger(value) || value < 1 || value > 9) return { ok: false, error: 'Nivel no válido' }
+    if (!Number.isInteger(value) || value < 1 || value > 9) return { ok: false, error: 'Nivel no vÃ¡lido' }
     settingsStore.set('backupLevel', value)
     return { ok: true }
   }
   if (key === 'defaultRam') {
     const n = Number.parseInt(value, 10)
-    if (!Number.isFinite(n) || n < 512 || n > 65536) return { ok: false, error: 'RAM no válida' }
+    if (!Number.isFinite(n) || n < 512 || n > 65536) return { ok: false, error: 'RAM no vÃ¡lida' }
     settingsStore.set('defaultRam', n)
     return { ok: true }
   }
   if (key === 'defaultJava') {
-    if (value !== null && value !== undefined && value !== '' && !isStr(value)) return { ok: false, error: 'Ruta no válida' }
+    if (value !== null && value !== undefined && value !== '' && !isStr(value)) return { ok: false, error: 'Ruta no vÃ¡lida' }
     const v = typeof value === 'string' ? value.trim() : (value || '')
-    if (v && !require('./validate').isValidJavaPath(v)) return { ok: false, error: 'La ruta de Java no es válida. Usa "java" o una ruta absoluta a java/java.exe.' }
+    if (v && !require('./validate').isValidJavaPath(v)) return { ok: false, error: 'La ruta de Java no es vÃ¡lida. Usa "java" o una ruta absoluta a java/java.exe.' }
     settingsStore.set('defaultJava', v)
     return { ok: true }
   }
   if (key === 'defaultJvmArgs') {
-    if (value !== null && !isStr(value)) return { ok: false, error: 'Argumentos no válidos' }
+    if (value !== null && !isStr(value)) return { ok: false, error: 'Argumentos no vÃ¡lidos' }
     settingsStore.set('defaultJvmArgs', cleanText(value || '', 512))
     return { ok: true }
   }
   if (key === 'autoEula') {
-    if (typeof value !== 'boolean') return { ok: false, error: 'Valor no válido' }
+    if (typeof value !== 'boolean') return { ok: false, error: 'Valor no vÃ¡lido' }
     settingsStore.set('autoEula', value)
     return { ok: true }
   }
   if (key === 'retentionSamples' || key === 'retentionEvents') {
-    // Días con retención: cuánto tiempo se conservan muestras/eventos.
+    // DÃ­as con retenciÃ³n: cuÃ¡nto tiempo se conservan muestras/eventos.
     const maxDays = key === 'retentionSamples' ? 365 : 3650
     const n = Number.parseInt(value, 10)
-    if (!Number.isInteger(n) || n < 1 || n > maxDays) return { ok: false, error: 'Periodo no válido' }
+    if (!Number.isInteger(n) || n < 1 || n > maxDays) return { ok: false, error: 'Periodo no vÃ¡lido' }
     settingsStore.set(key, n)
     return { ok: true }
   }
   if (key === 'uiScale') {
-    if (![1, 1.25, 1.5].includes(value)) return { ok: false, error: 'Escala no válida' }
+    if (![1, 1.25, 1.5].includes(value)) return { ok: false, error: 'Escala no vÃ¡lida' }
     settingsStore.set('uiScale', value)
     getMainWindow()?.webContents.setZoomFactor(value)
     return { ok: true }
   }
   if (key === 'defaultServerDir') {
-    // backupDir y defaultServerDir solo admiten texto (o vacío)
-    if (value !== null && !isStr(value)) return { ok: false, error: 'Ruta no válida' }
+    // backupDir y defaultServerDir solo admiten texto (o vacÃ­o)
+    if (value !== null && !isStr(value)) return { ok: false, error: 'Ruta no vÃ¡lida' }
     settingsStore.set('defaultServerDir', value || '')
     return { ok: true }
   }
   if (key === 'emailPort') {
     const n = Number.parseInt(value, 10)
-    if (!Number.isInteger(n) || n < 1 || n > 65535) return { ok: false, error: 'Puerto no válido' }
+    if (!Number.isInteger(n) || n < 1 || n > 65535) return { ok: false, error: 'Puerto no vÃ¡lido' }
     settingsStore.set('emailPort', n)
     return { ok: true }
   }
   if (key === 'emailHost' || key === 'emailUser' || key === 'emailPass' || key === 'emailFrom' || key === 'emailTo') {
-    if (value !== null && !isStr(value)) return { ok: false, error: 'Valor no válido' }
+    if (value !== null && !isStr(value)) return { ok: false, error: 'Valor no vÃ¡lido' }
     const max = key === 'emailPass' ? 512 : 320
     settingsStore.set(key, cleanText(value || '', max))
     return { ok: true }
   }
   // backupDir
-  if (value !== null && !isStr(value)) return { ok: false, error: 'Ruta no válida' }
+  if (value !== null && !isStr(value)) return { ok: false, error: 'Ruta no vÃ¡lida' }
   settingsStore.set('backupDir', value || '')
   // La carpeta cambia para todos: se reprograman todos los mantenimientos
   Object.keys(getAllServersMap()).forEach(id => scheduleServerMaintenance(id))
@@ -285,11 +285,11 @@ ipcMain.handle('settings:get', (_, serverId) => {
   return settingsStore.get(`server_${serverId}`) || {}
 })
 ipcMain.handle('settings:set', (_, { serverId, data } = {}) => {
-  if (!isStr(serverId) || !isPlainObject(data)) return { ok: false, error: 'Datos inválidos' }
+  if (!isStr(serverId) || !isPlainObject(data)) return { ok: false, error: 'Datos invÃ¡lidos' }
   try {
     const payload = { ...data }
     if ('deadHours' in payload) payload.deadHours = normalizeDeadHours(payload.deadHours)
-    // Límite de seguridad: los settings por servidor son objetos pequeños
+    // LÃ­mite de seguridad: los settings por servidor son objetos pequeÃ±os
     if (JSON.stringify(payload).length > 100 * 1024) return { ok: false, error: 'Datos demasiado grandes' }
     settingsStore.set(`server_${serverId}`, payload)
     scheduleServerMaintenance(serverId) // reprograma el mantenimiento del servidor
@@ -300,9 +300,9 @@ ipcMain.handle('settings:set', (_, { serverId, data } = {}) => {
   }
 })
 
-// ─── Migración: carpeta de backups por servidor → global (Ajustes) ──────────
+// â”€â”€â”€ MigraciÃ³n: carpeta de backups por servidor â†’ global (Ajustes) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // La primera carpeta personalizada encontrada pasa a ser la global y las
-// claves por servidor se retiran, así todos los servidores usan la misma.
+// claves por servidor se retiran, asÃ­ todos los servidores usan la misma.
 function migrateGlobalBackupDir() {
   if (settingsStore.get('backupDir')) return
   let adopted = ''
@@ -316,10 +316,10 @@ function migrateGlobalBackupDir() {
   if (adopted) settingsStore.set('backupDir', adopted)
 }
 
-// ─── App lifecycle ──────────────────────────────────────────────────────────
+// â”€â”€â”€ App lifecycle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 setupCrashReporter()
 
-// Instancia única: solo una ventana de la app a la vez. Si el usuario intenta
+// Instancia Ãºnica: solo una ventana de la app a la vez. Si el usuario intenta
 // abrir una segunda, se enfoca/restaura la ventana existente en lugar de
 // duplicar servidores, backups y stores.
 const gotTheLock = app.requestSingleInstanceLock()
@@ -341,7 +341,7 @@ if (!gotTheLock) {
     const step = message => startupLog(`${message} (+${Date.now() - startedAt} ms)`)
     startupLog(`arranque v${app.getVersion()} en ${process.platform}`)
 
-    // La ventana de carga se muestra antes de tocar SQLite: si una migración
+    // La ventana de carga se muestra antes de tocar SQLite: si una migraciÃ³n
     // tarda, el usuario ve el estado en vez de una ventana negra sin respuesta.
     createWindow()
     step('ventana de carga creada')
@@ -355,9 +355,9 @@ if (!gotTheLock) {
       initDb()
       step('base de datos lista')
       migrateGlobalBackupDir()
-      step('migración de backups aplicada')
+      step('migraciÃ³n de backups aplicada')
       migrateEmailPass()
-      step('migración de correo aplicada')
+      step('migraciÃ³n de correo aplicada')
       await loadAppUi()
       step('interfaz cargada')
       syncTray()
@@ -380,7 +380,7 @@ if (!gotTheLock) {
     } catch (err) {
       step(`ERROR: ${err?.stack || err?.message || err}`)
       console.error(err)
-      dialog.showErrorBox('No se pudo iniciar la aplicación', err?.message || String(err))
+      dialog.showErrorBox('No se pudo iniciar la aplicaciÃ³n', err?.message || String(err))
     }
   })
 }
@@ -390,7 +390,7 @@ app.on('window-all-closed', () => {
 })
 
 app.on('will-quit', () => {
-  startupLog('cerrando aplicación')
+  startupLog('cerrando aplicaciÃ³n')
   closeDb()
   stopUpdater()
   stopStatsPolling()

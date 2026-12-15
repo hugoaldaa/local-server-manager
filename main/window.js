@@ -6,7 +6,7 @@ const { stopAllServers } = require('./servers')
 const { canOpenPath, rememberPickedDir, isStr } = require('./validate')
 const { settingsStore } = require('./stores')
 
-// Fondo nativo según el tema elegido en Ajustes (evita el flash blanco/negro)
+// Fondo nativo segÃºn el tema elegido en Ajustes (evita el flash blanco/negro)
 const THEME_BG = { dark: '#141815', light: '#efe8d2' }
 // La ventana se crea antes de abrir la base de datos para mostrar el estado de
 // arranque; mientras tanto, cualquier lectura de ajustes usa el valor seguro.
@@ -31,7 +31,7 @@ let startupPageLoaded = Promise.resolve()
 // Carga el icono de la app de forma robusta. En el build de Linux empaquetado
 // los recursos viven dentro de app.asar y nativeImage.createFromPath puede no
 // poder leer la ruta del archivo directamente; de fallar, se lee el buffer y
-// se crea la imagen desde él (fs.readFileSync sí resuelve rutas asar).
+// se crea la imagen desde Ã©l (fs.readFileSync sÃ­ resuelve rutas asar).
 function loadAppIcon() {
   const iconPath = path.join(__dirname, '..', 'assets', process.platform === 'win32' ? 'icon.ico' : 'icon.png')
   let image = nativeImage.createFromPath(iconPath)
@@ -90,7 +90,7 @@ function createWindow() {
     height: 800,
     minWidth: 1024,
     minHeight: 640,
-    title: 'Minecraft Manager',
+    title: 'Local Server Manager',
     icon: loadAppIcon(),
     backgroundColor: currentBackgroundColor(),
     webPreferences: {
@@ -108,8 +108,8 @@ function createWindow() {
   startupPageLoaded = Promise.resolve(mainWindow.loadFile(path.join(__dirname, '..', 'src', 'loading.html')))
   mainWindow.on('close', e => {
     if (forceClosing) return
-    // «Cerrar en vez de minimizar»: la ✕ oculta la ventana en la bandeja y
-    // los servidores siguen corriendo; se sale desde el menú de bandeja.
+    // Â«Cerrar en vez de minimizarÂ»: la âœ• oculta la ventana en la bandeja y
+    // los servidores siguen corriendo; se sale desde el menÃº de bandeja.
     if (safeSetting('closeToTray', false) === true) {
       e.preventDefault()
       mainWindow.hide()
@@ -130,11 +130,11 @@ function createWindow() {
   })
   mainWindow.webContents.on('did-finish-load', () => {
     sendToRenderer('window:maximized', mainWindow.isMaximized())
-    // Tamaño de la interfaz guardado en Ajustes → Apariencia
+    // TamaÃ±o de la interfaz guardado en Ajustes â†’ Apariencia
     const zoom = safeSetting('uiScale', 1)
     if ([1, 1.25, 1.5].includes(zoom)) mainWindow.webContents.setZoomFactor(zoom)
   })
-  // Guardas de navegación: nada fuera del bundle de la app
+  // Guardas de navegaciÃ³n: nada fuera del bundle de la app
   return mainWindow
 }
 
@@ -153,7 +153,7 @@ function registerWindowIpc() {
     if (win.isMaximized()) win.unmaximize()
     else win.maximize()
   })
-  // La ✕ de la titlebar: con «Cerrar en vez de minimizar» la ventana se
+  // La âœ• de la titlebar: con Â«Cerrar en vez de minimizarÂ» la ventana se
   // oculta en la bandeja (los servidores siguen corriendo); si no, se sale.
   ipcMain.handle('window:close', () => {
     const win = getMainWindow()
@@ -165,7 +165,7 @@ function registerWindowIpc() {
   })
 
   ipcMain.handle('dialog:openJar', async () => {
-    // Carpeta por defecto configurada en Ajustes → General
+    // Carpeta por defecto configurada en Ajustes â†’ General
     const startDir = settingsStore.get('defaultServerDir')
     const r = await dialog.showOpenDialog(getMainWindow(), {
       title: 'Selecciona el .jar',

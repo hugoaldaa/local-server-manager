@@ -2,7 +2,7 @@
 
 The app is **local-first**: there are no accounts, no cloud storage and no
 server data uploaded anywhere. The full policy is in
-[`PRIVACY.md`](https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md).
+[`PRIVACY.md`](https://github.com/hugoaldaa/local-server-manager/blob/main/PRIVACY.md).
 
 ## What is stored on your device
 
@@ -27,7 +27,7 @@ Default retention:
 | Player events and totals | 730 days |
 | Errors | 100 entries |
 
-Samples and events retention can be changed in **Settings → Servers**.
+Samples and events retention can be changed in **Settings â†’ Servers**.
 
 ## What is sent, and when
 
@@ -55,13 +55,13 @@ analytics/crash endpoints.
 - Telemetry is **off by default**. A consent screen appears on first run.
 - No event is recorded, stored or sent before you opt in.
 - Declining deletes any locally stored analytics events.
-- You can change your choice at any time in **Settings → Privacy & data**.
+- You can change your choice at any time in **Settings â†’ Privacy & data**.
 - With no endpoint configured, events stay in `app.db` (up to 500) and are
   never transmitted.
 
 ## Your controls
 
-In **Settings → Privacy & data**:
+In **Settings â†’ Privacy & data**:
 
 - **Send anonymous data**: turn telemetry on or off.
 - **Clear usage events**: delete stored events without changing the switch.
@@ -72,18 +72,18 @@ In **Settings → Privacy & data**:
   The file is validated, a copy is created first and oversized or malformed
   backups are rejected.
 
-Deleting a server also deletes its statistics. Clear errors in **Settings →
-Information → Errors**.
+Deleting a server also deletes its statistics. Clear errors in **Settings â†’
+Information â†’ Errors**.
 
 ## Crash reports
 
 Crash reports are always written **locally** so you can diagnose problems. They
 are only sent if a separate `crashEndpoint` is configured, and the app provides
-no UI for that setting. Clear them from **Settings → Information**.
+no UI for that setting. Clear them from **Settings â†’ Information**.
 
 ## Moving to another machine
 
-1. **Settings → Privacy & data → Export all data**.
+1. **Settings â†’ Privacy & data â†’ Export all data**.
 2. Move the JSON file and your server folders.
 3. On the new machine, install the app and use **Import data**.
 4. Fix the server paths in each server's **Configuration** if the folders moved.

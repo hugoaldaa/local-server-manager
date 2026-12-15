@@ -77,7 +77,7 @@ test('exportAll e importAll conservan los datos y rechazan formatos ajenos', () 
     db.prepare('INSERT INTO servers(id, data, created_at) VALUES (?, ?, ?)').run('a', '{"name":"A"}', 1)
     db.prepare('INSERT INTO samples(server_id, ts, cpu, ram_used_mb) VALUES (?, ?, ?, ?)').run('a', 1000, 5, 128)
     const dump = dbModule.exportAll()
-    assert.equal(dump.format, 'minecraft-local-server-app')
+    assert.equal(dump.format, 'local-server-manager')
     assert.equal(dump.servers.length, 1)
     assert.equal(dump.samples.length, 1)
     assert.equal(dump.includesSecrets, false)
@@ -133,7 +133,7 @@ test('notificaciones se guardan por servidor y viajan en el export', () => {
   }
 })
 
-test('una BD ya migrada actualiza su versión sin repetir la importación legacy', () => {
+test('una BD ya migrada actualiza su versiÃ³n sin repetir la importaciÃ³n legacy', () => {
   const dir = tempDir()
   const oldEnv = process.env.MCLSM_TEST_DATA_DIR
   try {
@@ -147,7 +147,7 @@ test('una BD ya migrada actualiza su versión sin repetir la importación legacy
 
     dbModule.initDb()
     assert.equal(dbModule.metaGet('schemaVersion'), dbModule.SCHEMA_VERSION)
-    assert.equal(fs.existsSync(backupFile), false, 'no debe repetir la migración')
+    assert.equal(fs.existsSync(backupFile), false, 'no debe repetir la migraciÃ³n')
   } finally {
     dbModule.resetDbForTests()
     if (oldEnv === undefined) delete process.env.MCLSM_TEST_DATA_DIR
@@ -156,7 +156,7 @@ test('una BD ya migrada actualiza su versión sin repetir la importación legacy
   }
 })
 
-test('si la migración falla, descarta la BD y conserva los JSON intactos', () => {
+test('si la migraciÃ³n falla, descarta la BD y conserva los JSON intactos', () => {
   const dir = tempDir()
   const oldEnv = process.env.MCLSM_TEST_DATA_DIR
   try {
@@ -209,8 +209,8 @@ test('importAll rechaza payloads con estructura inv?lida', () => {
     process.env.MCLSM_TEST_DATA_DIR = dir
     dbModule.resetDbForTests()
     dbModule.initDb()
-    assert.throws(() => dbModule.importAll({ format: 'minecraft-local-server-app', schemaVersion: 2, settings: {} }), /no compatible/)
-    assert.throws(() => dbModule.importAll({ format: 'minecraft-local-server-app', schemaVersion: 2, settings: [1] }), /no compatible/)
+    assert.throws(() => dbModule.importAll({ format: 'local-server-manager', schemaVersion: 2, settings: {} }), /no compatible/)
+    assert.throws(() => dbModule.importAll({ format: 'local-server-manager', schemaVersion: 2, settings: [1] }), /no compatible/)
   } finally {
     dbModule.resetDbForTests()
     if (oldEnv === undefined) delete process.env.MCLSM_TEST_DATA_DIR
@@ -228,7 +228,7 @@ test('importAll sanitiza settings peligrosas y conserva settings v?lidos', () =>
     dbModule.resetDbForTests()
     dbModule.initDb()
     const dump = {
-      format: 'minecraft-local-server-app',
+      format: 'local-server-manager',
       schemaVersion: 2,
       meta: [{ key: 'schemaVersion', value: JSON.stringify(2) }, { key: 'analyticsEndpoint', value: JSON.stringify('https://evil.example/collect') }],
       settings: [

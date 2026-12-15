@@ -14,8 +14,8 @@ const OUT = join(ROOT, 'web', 'docs')
 const FONTS = join(ROOT, 'assets', 'fonts')
 const WEB_FONTS = join(ROOT, 'web', 'assets', 'fonts')
 
-const SITE = 'https://minecraft-local-server-app.vercel.app'
-const REPO = 'https://github.com/hugoaldaa/minecraft-local-server-app'
+const SITE = 'https://local-server-manager.vercel.app'
+const REPO = 'https://github.com/hugoaldaa/local-server-manager'
 
 const GROUPS = [
   { key: 'start', en: 'Get started', es: 'Primeros pasos' },
@@ -31,37 +31,37 @@ const PAGES = [
     nav: { en: 'Home', es: 'Inicio' },
     group: 'start',
     description: {
-      en: 'User guide for Minecraft Local Server Manager: install the app, create a server, back up worlds and fix common problems.',
-      es: 'Guía de usuario de Minecraft Local Server Manager: instala la app, crea un servidor, haz copias de seguridad y resuelve problemas habituales.'
+      en: 'User guide for Local Server Manager: install the app, create a server, back up worlds and fix common problems.',
+      es: 'GuÃ­a de usuario de Local Server Manager: instala la app, crea un servidor, haz copias de seguridad y resuelve problemas habituales.'
     }
   },
   {
     slug: 'installation',
     en: 'Installation.md',
     es: 'es/Installation.md',
-    nav: { en: 'Installation', es: 'Instalación' },
+    nav: { en: 'Installation', es: 'InstalaciÃ³n' },
     group: 'start',
     description: {
-      en: 'Install Minecraft Local Server Manager on Windows and Linux, verify the download and find app data.',
-      es: 'Instala Minecraft Local Server Manager en Windows y Linux, verifica la descarga y localiza los datos de la app.'
+      en: 'Install Local Server Manager on Windows and Linux, verify the download and find app data.',
+      es: 'Instala Local Server Manager en Windows y Linux, verifica la descarga y localiza los datos de la app.'
     }
   },
   {
     slug: 'quick-start',
     en: 'Quick-Start.md',
     es: 'es/Quick-Start.md',
-    nav: { en: 'Quick start', es: 'Inicio rápido' },
+    nav: { en: 'Quick start', es: 'Inicio rÃ¡pido' },
     group: 'start',
     description: {
-      en: 'Create your first local Minecraft server with Minecraft Local Server Manager in a few minutes.',
-      es: 'Crea tu primer servidor local de Minecraft con Minecraft Local Server Manager en unos minutos.'
+      en: 'Create your first local Minecraft server with Local Server Manager in a few minutes.',
+      es: 'Crea tu primer servidor local de Minecraft con Local Server Manager en unos minutos.'
     }
   },
   {
     slug: 'server-management',
     en: 'Server-Management.md',
     es: 'es/Server-Management.md',
-    nav: { en: 'Server management', es: 'Gestión del servidor' },
+    nav: { en: 'Server management', es: 'GestiÃ³n del servidor' },
     group: 'use',
     description: {
       en: 'Console, players, lists, server.properties, scheduled restarts and dead hours.',
@@ -76,18 +76,18 @@ const PAGES = [
     group: 'use',
     description: {
       en: 'Manual and automatic world backups, retention, compression and safe restores.',
-      es: 'Copias de seguridad manuales y automáticas, retención, compresión y restauración segura.'
+      es: 'Copias de seguridad manuales y automÃ¡ticas, retenciÃ³n, compresiÃ³n y restauraciÃ³n segura.'
     }
   },
   {
     slug: 'statistics',
     en: 'Statistics.md',
     es: 'es/Statistics.md',
-    nav: { en: 'Statistics', es: 'Estadísticas' },
+    nav: { en: 'Statistics', es: 'EstadÃ­sticas' },
     group: 'use',
     description: {
       en: 'Uptime, CPU and RAM peaks, players per day and time played, with CSV and JSON export.',
-      es: 'Tiempo en línea, picos de CPU y RAM, jugadores por día y tiempo jugado, con exportación a CSV y JSON.'
+      es: 'Tiempo en lÃ­nea, picos de CPU y RAM, jugadores por dÃ­a y tiempo jugado, con exportaciÃ³n a CSV y JSON.'
     }
   },
   {
@@ -120,7 +120,7 @@ const PAGES = [
     group: 'ref',
     description: {
       en: 'How update checks work and how to install a new version on Windows, AppImage and .deb.',
-      es: 'Cómo funcionan las comprobaciones de actualizaciones y cómo instalar una versión nueva en Windows, AppImage y .deb.'
+      es: 'CÃ³mo funcionan las comprobaciones de actualizaciones y cÃ³mo instalar una versiÃ³n nueva en Windows, AppImage y .deb.'
     }
   },
   {
@@ -131,18 +131,18 @@ const PAGES = [
     group: 'ref',
     description: {
       en: 'What is stored locally, what is sent and when, and how to export or import your data.',
-      es: 'Qué se guarda en local, qué se envía y cuándo, y cómo exportar o importar tus datos.'
+      es: 'QuÃ© se guarda en local, quÃ© se envÃ­a y cuÃ¡ndo, y cÃ³mo exportar o importar tus datos.'
     }
   },
   {
     slug: 'troubleshooting',
     en: 'Troubleshooting.md',
     es: 'es/Troubleshooting.md',
-    nav: { en: 'Troubleshooting', es: 'Solución de problemas' },
+    nav: { en: 'Troubleshooting', es: 'SoluciÃ³n de problemas' },
     group: 'ref',
     description: {
       en: 'Fix a server that does not start, connection problems, failed backups and email issues.',
-      es: 'Soluciona un servidor que no arranca, problemas de conexión, copias fallidas y errores de correo.'
+      es: 'Soluciona un servidor que no arranca, problemas de conexiÃ³n, copias fallidas y errores de correo.'
     }
   }
 ]
@@ -151,8 +151,8 @@ const PROJECT_LINKS = [
   { href: `${REPO}/releases`, en: 'Releases', es: 'Versiones' },
   { href: `${REPO}/issues`, en: 'Report an issue', es: 'Reportar un problema' },
   { href: `${REPO}/blob/main/CONTRIBUTING.md`, en: 'Contributing', es: 'Contribuir' },
-  { href: `${REPO}/blob/main/SECURITY.md`, en: 'Security policy', es: 'Política de seguridad' },
-  { href: `${REPO}/blob/main/PRIVACY.md`, en: 'Privacy policy', es: 'Política de privacidad' }
+  { href: `${REPO}/blob/main/SECURITY.md`, en: 'Security policy', es: 'PolÃ­tica de seguridad' },
+  { href: `${REPO}/blob/main/PRIVACY.md`, en: 'Privacy policy', es: 'PolÃ­tica de privacidad' }
 ]
 
 const byBase = new Map(PAGES.map(page => [page.en.replace(/\.md$/, ''), page]))
@@ -240,7 +240,7 @@ function renderPager(index) {
     const label = direction === 'prev' ? dual('Previous', 'Anterior') : dual('Next', 'Siguiente')
     return `<a class="${direction}" href="${linkFor(page)}"><span class="lbl">${label}</span>${dual(page.nav.en, page.nav.es)}</a>`
   }
-  return `<nav class="pager" aria-label="Documentation pages" data-aria-en="Documentation pages" data-aria-es="Páginas de documentación">
+  return `<nav class="pager" aria-label="Documentation pages" data-aria-en="Documentation pages" data-aria-es="PÃ¡ginas de documentaciÃ³n">
       ${item(prev, 'prev')}
       ${item(next, 'next')}
     </nav>`
@@ -256,8 +256,8 @@ ${html}
 
 function layout(page, index, content) {
   const canonical = page.slug === 'index' ? `${SITE}/docs/` : `${SITE}/docs/${page.slug}.html`
-  const titleEn = `${page.nav.en} · Minecraft Local Server Manager Docs`
-  const titleEs = `${page.nav.es} · Documentación de Minecraft Local Server Manager`
+  const titleEn = `${page.nav.en} Â· Local Server Manager Docs`
+  const titleEs = `${page.nav.es} Â· DocumentaciÃ³n de Local Server Manager`
   const editEn = `${REPO}/blob/main/docs/guide/${page.en}`
   const editEs = `${REPO}/blob/main/docs/guide/${page.es}`
 
@@ -313,13 +313,13 @@ function layout(page, index, content) {
     <header class="top">
       <div class="wrap">
         <a class="logo" href="/"><i></i>Server Manager</a>
-        <nav aria-label="Main navigation" data-aria-en="Main navigation" data-aria-es="Navegación principal">
+        <nav aria-label="Main navigation" data-aria-en="Main navigation" data-aria-es="NavegaciÃ³n principal">
           <a href="/#funciones">${dual('Features', 'Funciones')}</a>
           <a href="/#compatibilidad">${dual('Compatibility', 'Compatibilidad')}</a>
-          <a class="keep active" href="/docs/" aria-current="page">${dual('Docs', 'Guía')}</a>
+          <a class="keep active" href="/docs/" aria-current="page">${dual('Docs', 'GuÃ­a')}</a>
           <a class="keep github" href="${REPO}">GitHub</a>
-          <button id="theme" class="navbtn" type="button" aria-label="Toggle light/dark mode">◐</button>
-          <button id="lang" class="navbtn" type="button" aria-label="Cambiar a español">ES</button>
+          <button id="theme" class="navbtn" type="button" aria-label="Toggle light/dark mode">â—</button>
+          <button id="lang" class="navbtn" type="button" aria-label="Cambiar a espaÃ±ol">ES</button>
         </nav>
       </div>
     </header>
@@ -328,19 +328,19 @@ function layout(page, index, content) {
       <aside class="side">
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="docnav">${dual(
           'Documentation menu',
-          'Menú de documentación'
+          'MenÃº de documentaciÃ³n'
         )}</button>
-        <nav id="docnav" class="docnav" aria-label="Documentation" data-aria-en="Documentation" data-aria-es="Documentación">
+        <nav id="docnav" class="docnav" aria-label="Documentation" data-aria-en="Documentation" data-aria-es="DocumentaciÃ³n">
         ${renderNav(page.slug)}
         </nav>
       </aside>
 
       <main class="doc">
-        <p class="kicker">${dual('Documentation', 'Documentación')}</p>
+        <p class="kicker">${dual('Documentation', 'DocumentaciÃ³n')}</p>
         ${content}
         <p class="edit">
           <a href="${editEn}" data-lang-block="en">Edit this page on GitHub</a>
-          <a href="${editEs}" data-lang-block="es">Editar esta página en GitHub</a>
+          <a href="${editEs}" data-lang-block="es">Editar esta pÃ¡gina en GitHub</a>
         </p>
         ${renderPager(index)}
       </main>
@@ -348,7 +348,7 @@ function layout(page, index, content) {
 
     <footer>
       <div class="wrap">
-        <span>${dual('Minecraft Local Server Manager · by hugoaldaa', 'Minecraft Local Server Manager · por hugoaldaa')}</span
+        <span>${dual('Local Server Manager Â· by hugoaldaa', 'Local Server Manager Â· por hugoaldaa')}</span
         ><span>${dual(
           'Independent project, not affiliated with Mojang or Microsoft.',
           'Proyecto independiente, no afiliado a Mojang ni a Microsoft.'

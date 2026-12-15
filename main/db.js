@@ -1,5 +1,5 @@
 // Persistencia local en SQLite. Toda la estado de la app se guarda en app.db;
-// los antiguos JSON de electron-store solo se leen una vez durante la migración.
+// los antiguos JSON de electron-store solo se leen una vez durante la migraciÃ³n.
 const fs = require('fs')
 const path = require('path')
 const os = require('os')
@@ -18,13 +18,21 @@ function dataPath() {
     dataDir = process.env.MCLSM_TEST_DATA_DIR
     return dataDir
   }
-  const appName = 'minecraft-local-server-app'
+  const appName = 'local-server-manager'
+  const legacyAppName = 'minecraft-local-server-app'
   // En Electron se usa app.getPath('userData'); en tests (Node) un directorio
   // temporal para no tocar los datos reales del usuario.
   try {
     const electron = require('electron')
     if (electron && electron.app && electron.app.getPath) {
-      dataDir = electron.app.getPath('userData')
+      const next = electron.app.getPath('userData')
+      const legacy = path.join(path.dirname(next), legacyAppName)
+      // Compatibilidad: conserva los datos existentes si aún viven en la carpeta anterior.
+      if (!fs.existsSync(next) && fs.existsSync(legacy)) {
+        dataDir = legacy
+        return dataDir
+      }
+      dataDir = next
       return dataDir
     }
   } catch (_) {}
@@ -153,7 +161,7 @@ function countAll() {
   }
 }
 
-// Cuenta las entradas de los JSON para poder comprobar que la migración no
+// Cuenta las entradas de los JSON para poder comprobar que la migraciÃ³n no
 // pierde nada antes de borrarlos.
 function countLegacy() {
   const servers = jsonOrNull('servers')
@@ -258,7 +266,7 @@ function verifyMigration(before) {
   const after = countAll()
   for (const key of Object.keys(before)) {
     if (after[key] < before[key]) {
-      throw new Error(`Migración incompleta: ${key} (${before[key]} → ${after[key]})`)
+      throw new Error(`MigraciÃ³n incompleta: ${key} (${before[key]} â†’ ${after[key]})`)
     }
   }
 }
@@ -292,12 +300,12 @@ function initDb() {
   const version = metaGet('schemaVersion')
   if (version !== SCHEMA_VERSION) {
     if (version !== undefined) {
-      // BD ya migrada de una versión anterior: createSchema ya añadió las
-      // tablas nuevas, así que solo hay que marcar la versión actual.
+      // BD ya migrada de una versiÃ³n anterior: createSchema ya aÃ±adiÃ³ las
+      // tablas nuevas, asÃ­ que solo hay que marcar la versiÃ³n actual.
       metaSet('schemaVersion', SCHEMA_VERSION)
     } else {
-      // Primera creación: importa los JSON legacy en una transacción; si algo
-      // falla se descarta la BD recién creada y los JSON quedan intactos.
+      // Primera creaciÃ³n: importa los JSON legacy en una transacciÃ³n; si algo
+      // falla se descarta la BD reciÃ©n creada y los JSON quedan intactos.
       const backupFile = dbPath() + '.bak'
       try {
         const counts = importLegacy()
@@ -327,7 +335,7 @@ function initDb() {
 }
 
 function getDb() {
-  if (!db) throw new Error('La base de datos no está inicializada')
+  if (!db) throw new Error('La base de datos no estÃ¡ inicializada')
   return db
 }
 
@@ -372,7 +380,7 @@ function exportAll(options = {}) {
     'notificaciones'
   ]
   const result = {
-    format: 'minecraft-local-server-app',
+    format: 'local-server-manager',
     schemaVersion: SCHEMA_VERSION,
     exportedAt: Date.now(),
     includesSecrets: includeSecrets
@@ -427,7 +435,8 @@ function importAll(payload) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     throw new Error('Archivo de backup no compatible')
   }
-  if (payload.format !== 'minecraft-local-server-app' || ![1, SCHEMA_VERSION].includes(payload.schemaVersion)) {
+  const validFormats = ['local-server-manager', 'minecraft-local-server-app']
+  if (!validFormats.includes(payload.format) || ![1, SCHEMA_VERSION].includes(payload.schemaVersion)) {
     throw new Error('Archivo de backup no compatible')
   }
   const database = getDb()

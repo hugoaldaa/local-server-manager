@@ -9,10 +9,10 @@ const MAX_LIST_ENTRIES = 10000
 const MAX_PROP_VALUE = 4096
 
 function readProperties(serverDir) {
-  if (!isServerDir(serverDir)) return { ok: false, error: 'Directorio de servidor no válido' }
+  if (!isServerDir(serverDir)) return { ok: false, error: 'Directorio de servidor no vÃ¡lido' }
   const file = path.join(path.resolve(serverDir), 'server.properties')
   try {
-    if (!fs.existsSync(file)) return { ok: false, error: 'No se encontró server.properties' }
+    if (!fs.existsSync(file)) return { ok: false, error: 'No se encontrÃ³ server.properties' }
     const props = {}
     fs.readFileSync(file, 'utf8')
       .split('\n')
@@ -34,11 +34,11 @@ function propValue(v) {
     .slice(0, MAX_PROP_VALUE)
 }
 
-// Conserva comentarios, líneas en blanco, orden y claves no editadas del archivo
+// Conserva comentarios, lÃ­neas en blanco, orden y claves no editadas del archivo
 // original; solo sustituye los valores que llegan del renderer.
 function writeProperties(serverDir, props) {
-  if (!isServerDir(serverDir)) return { ok: false, error: 'Directorio de servidor no válido' }
-  if (!isPlainObject(props)) return { ok: false, error: 'Propiedades inválidas' }
+  if (!isServerDir(serverDir)) return { ok: false, error: 'Directorio de servidor no vÃ¡lido' }
+  if (!isPlainObject(props)) return { ok: false, error: 'Propiedades invÃ¡lidas' }
   const file = path.join(path.resolve(serverDir), 'server.properties')
   try {
     let content = ''
@@ -60,7 +60,7 @@ function writeProperties(serverDir, props) {
         }
       }
     } else {
-      content = '# Minecraft server properties\n# Managed by Minecraft Manager\n'
+      content = '# Minecraft server properties\n# Managed by Local Server Manager\n'
     }
     // Claves nuevas que no estaban en el archivo
     for (const [k, v] of Object.entries(props)) {
@@ -78,7 +78,7 @@ function writeProperties(serverDir, props) {
 }
 
 function readJsonList(serverDir, filename) {
-  if (!isServerDir(serverDir)) return { ok: false, error: 'Directorio de servidor no válido', list: [] }
+  if (!isServerDir(serverDir)) return { ok: false, error: 'Directorio de servidor no vÃ¡lido', list: [] }
   const file = path.join(path.resolve(serverDir), filename)
   try {
     if (!fs.existsSync(file)) return { ok: true, list: [] }
@@ -110,7 +110,7 @@ function sanitizeList(list) {
         if (typeof v === 'string') out[k] = v.replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 256)
         else if (typeof v === 'number' || typeof v === 'boolean') out[k] = v
       }
-      // Las entradas de whitelist/banlist con uuid vacío no son válidas para
+      // Las entradas de whitelist/banlist con uuid vacÃ­o no son vÃ¡lidas para
       // vanilla: se completa con el UUID offline del nombre.
       if (typeof out.name === 'string' && out.name && (!isStr(out.uuid) || out.uuid === '')) {
         out.uuid = offlineUuid(out.name)
@@ -121,9 +121,9 @@ function sanitizeList(list) {
 }
 
 function writeJsonList(serverDir, filename, list) {
-  if (!isServerDir(serverDir)) return { ok: false, error: 'Directorio de servidor no válido' }
+  if (!isServerDir(serverDir)) return { ok: false, error: 'Directorio de servidor no vÃ¡lido' }
   const clean = sanitizeList(list)
-  if (!clean) return { ok: false, error: 'Lista inválida' }
+  if (!clean) return { ok: false, error: 'Lista invÃ¡lida' }
   try {
     fs.writeFileSync(path.join(path.resolve(serverDir), filename), JSON.stringify(clean, null, 2), 'utf8')
     return { ok: true }

@@ -54,7 +54,7 @@ function buildEmailContent(payload, data = {}) {
   const when = new Date().toLocaleString('es-ES')
   const server = data && data.name ? String(data.name) : ''
   const detail = data && data.detail ? String(data.detail) : ''
-  const subject = `[Minecraft Manager] ${payload.title}${server ? ` - ${server}` : ''}`
+  const subject = `[Local Server Manager] ${payload.title}${server ? ` - ${server}` : ''}`
   const lines = [
     payload.title,
     '',
@@ -72,7 +72,7 @@ function buildEmailContent(payload, data = {}) {
       ${detail ? row('Detalle', detail) : ''}
       ${row('Fecha', when)}
     </table>
-    <p style="margin-top:20px;color:#6b7280;font-size:12px;">Minecraft Local Server Manager</p>
+    <p style="margin-top:20px;color:#6b7280;font-size:12px;">Local Server Manager</p>
   </body></html>`
   return { subject, text, html }
 }
@@ -102,11 +102,11 @@ async function sendNotificationEmail(payload, data = {}) {
 
 async function sendTestEmail() {
   const config = getEmailConfig()
-  if (!isEmailConfigReady(config)) return { ok: false, error: 'Configuración de correo incompleta' }
+  if (!isEmailConfigReady(config)) return { ok: false, error: 'ConfiguraciÃ³n de correo incompleta' }
   const transport = createTransport(config)
   const payload = {
     title: 'Prueba de correo',
-    body: 'Esta es una notificación de prueba de Minecraft Local Server Manager.'
+    body: 'Esta es una notificaciÃ³n de prueba de Local Server Manager.'
   }
   const content = buildEmailContent(payload, { name: 'Servidor de prueba', detail: 'Test' })
   await transport.sendMail({

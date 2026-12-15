@@ -1,8 +1,8 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 // Fase 4: genera SHA256SUMS para los instaladores publicados en la release.
 // Se usa tanto en local (`npm run checksums`) como en CI (por plataforma y
 // combinando los ficheros parciales). Las sumas siguen el formato GNU de
-// `sha256sum`, así que `sha256sum -c SHA256SUMS` funciona tal cual.
+// `sha256sum`, asÃ­ que `sha256sum -c SHA256SUMS` funciona tal cual.
 
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
@@ -12,12 +12,12 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST_DIR = path.join(ROOT, 'dist')
 
-// Un único nombre de artefacto para Windows, AppImage y .deb: debe coincidir
+// Un Ãºnico nombre de artefacto para Windows, AppImage y .deb: debe coincidir
 // con `build.artifactName` de package.json y con los enlaces de la web.
 const ARTIFACTS = [
-  { platform: 'win', file: 'Minecraft-Local-Server-Manager.exe' },
-  { platform: 'linux', file: 'Minecraft-Local-Server-Manager.AppImage' },
-  { platform: 'linux', file: 'Minecraft-Local-Server-Manager.deb' }
+  { platform: 'win', file: 'Local-Server-Manager.exe' },
+  { platform: 'linux', file: 'Local-Server-Manager.AppImage' },
+  { platform: 'linux', file: 'Local-Server-Manager.deb' }
 ]
 
 export function sha256File(file) {
@@ -30,7 +30,7 @@ export function sha256File(file) {
   })
 }
 
-// Dos espacios entre hash y nombre: formato canónico de `sha256sum`.
+// Dos espacios entre hash y nombre: formato canÃ³nico de `sha256sum`.
 export function formatChecksum(hash, filename) {
   return `${hash}  ${filename}`
 }
@@ -73,7 +73,7 @@ export function combineChecksums(dir = DIST_DIR) {
       if (m) byFile.set(m[2], m[1])
     }
   }
-  if (!byFile.size) throw new Error(`Los ficheros SHA256SUMS parciales de ${dir} están vacíos`)
+  if (!byFile.size) throw new Error(`Los ficheros SHA256SUMS parciales de ${dir} estÃ¡n vacÃ­os`)
   const entries = [...byFile].map(([file, hash]) => ({ file, hash })).sort((a, b) => a.file.localeCompare(b.file))
   const out = path.join(dir, 'SHA256SUMS')
   fs.writeFileSync(out, renderChecksums(entries), 'utf8')

@@ -7,7 +7,7 @@ the local `app.db` database.
 
 - **Default server folder**: where the folder picker starts when you create a
   server.
-- **Close instead of minimizing**: the ✕ button hides the app to the system
+- **Close instead of minimizing**: the âœ• button hides the app to the system
   tray. Quit from the tray menu.
 - **Start with the system**: launch the app when the computer starts. This only
   registers for installed builds.
@@ -17,7 +17,7 @@ the local `app.db` database.
 ## Appearance
 
 - **Theme**: dark or light.
-- **Language**: Español or English. The app follows the system language on first
+- **Language**: EspaÃ±ol or English. The app follows the system language on first
   run.
 - **Interface size**: 100 %, 125 % or 150 %.
 
@@ -54,7 +54,7 @@ History settings:
 - **Import data**: replaces the current data with a backup exported by this app.
   The file is validated and a copy of the current data is created first.
 - **View privacy policy**: opens the in-app summary of
-  [`PRIVACY.md`](https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md).
+  [`PRIVACY.md`](https://github.com/hugoaldaa/local-server-manager/blob/main/PRIVACY.md).
 
 ## Information
 
@@ -70,8 +70,8 @@ All preferences are rows in `app.db`:
 
 | Platform | Location |
 | --- | --- |
-| Windows | `%APPDATA%\minecraft-local-server-app\app.db` |
-| Linux | `~/.config/minecraft-local-server-app/app.db` |
+| Windows | `%APPDATA%\local-server-manager\app.db` |
+| Linux | `~/.config/local-server-manager/app.db` |
 
 Use **Export all data** before moving to another machine, then **Import data**
 on the new one.

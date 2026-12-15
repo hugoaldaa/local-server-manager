@@ -4,13 +4,13 @@
 // Publishes the deprecation notice in docs/wiki/ to the GitHub wiki.
 //
 // The real documentation lives in docs/guide/ and is published to
-// https://minecraft-local-server-app.vercel.app/docs/ by scripts/build-docs.mjs.
+// https://local-server-manager.vercel.app/docs/ by scripts/build-docs.mjs.
 // The wiki is kept only as a signpost, so this script mirrors docs/wiki/
 // exactly: any page that is not in the source folder is deleted from the wiki.
 //
 // GitHub does not create the hidden <repo>.wiki.git repository until the first
 // page is saved from the browser. If the clone fails with "Repository not
-// found", open https://github.com/hugoaldaa/minecraft-local-server-app/wiki,
+// found", open https://github.com/hugoaldaa/local-server-manager/wiki,
 // create the first page (Home), save it and run this script again.
 
 import { execFileSync } from 'node:child_process'
@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SOURCE = join(ROOT, 'docs', 'wiki')
-const WIKI_REPO = 'https://github.com/hugoaldaa/minecraft-local-server-app.wiki.git'
+const WIKI_REPO = 'https://github.com/hugoaldaa/local-server-manager.wiki.git'
 
 function git(args, cwd) {
   execFileSync('git', args, { cwd, stdio: 'inherit' })
@@ -48,7 +48,7 @@ function main() {
     } catch {
       console.error('\nCould not clone the wiki repository.')
       console.error('GitHub only creates it after the first page is saved from the browser:')
-      console.error('  1. Open https://github.com/hugoaldaa/minecraft-local-server-app/wiki')
+      console.error('  1. Open https://github.com/hugoaldaa/local-server-manager/wiki')
       console.error('  2. Create the first page (Home) and save it.')
       console.error('  3. Run "npm run wiki:publish" again.')
       return 1

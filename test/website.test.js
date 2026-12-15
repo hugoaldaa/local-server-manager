@@ -19,28 +19,28 @@ test('los enlaces de descarga usan el artifactName configurado', () => {
   for (const ext of ['exe', 'AppImage', 'deb']) {
     assert.ok(links.includes(`${base}${ext}`), `falta el enlace a ${base}${ext}`)
   }
-  // Nombres con espacios: los generaba la config anterior y rompían las descargas.
-  assert.equal(/Minecraft Local Server Manager\.(?:exe|AppImage|deb)/.test(html), false)
+  // Nombres con espacios: los generaba la config anterior y rompÃ­an las descargas.
+  assert.equal(/Local Server Manager\.(?:exe|AppImage|deb)/.test(html), false)
 })
 
 test('la web ofrece SHA256SUMS y refleja las funciones recientes', () => {
   assert.ok(html.includes('data-f="SHA256SUMS"'), 'debe enlazar el fichero de checksums')
   for (const text of [
     'Reinicios programados',
-    'Diagnóstico de errores',
+    'DiagnÃ³stico de errores',
     'Notificaciones',
     'Instalador integrado',
     'Verifica tu descarga:'
   ]) {
-    assert.ok(html.includes(text), `falta la sección "${text}"`)
+    assert.ok(html.includes(text), `falta la secciÃ³n "${text}"`)
   }
   for (const translation of ['Scheduled restarts', 'Error diagnosis', 'Notifications', 'Built-in installer', 'Verify your download:']) {
-    assert.ok(html.includes(translation), `falta la traducción "${translation}"`)
+    assert.ok(html.includes(translation), `falta la traducciÃ³n "${translation}"`)
   }
 })
 
-test('los scripts en línea de la web son sintácticamente válidos', () => {
+test('los scripts en lÃ­nea de la web son sintÃ¡cticamente vÃ¡lidos', () => {
   const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1])
-  assert.ok(scripts.length >= 3, 'la landing debería mantener sus scripts en línea')
+  assert.ok(scripts.length >= 3, 'la landing deberÃ­a mantener sus scripts en lÃ­nea')
   scripts.forEach((code, i) => new vm.Script(code, { filename: `web/index.html#script-${i + 1}` }))
 })

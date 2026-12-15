@@ -10,7 +10,7 @@ const zlib = require('zlib')
 const fs = require('fs')
 const crypto = require('crypto')
 
-const USER_AGENT = 'minecraft-local-server-app/' + (app && app.getVersion ? app.getVersion() : '1.7.1')
+const USER_AGENT = 'local-server-manager/' + (app && app.getVersion ? app.getVersion() : '1.7.1')
 const MAX_REDIRECTS = 5
 const MAX_MANIFEST_BYTES = 64 * 1024 * 1024
 const MAX_DOWNLOAD_BYTES = 1024 * 1024 * 1024 // 1 GB

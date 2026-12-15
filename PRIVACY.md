@@ -1,86 +1,86 @@
-# Política de privacidad / Privacy policy
+# PolÃ­tica de privacidad / Privacy policy
 
-**Minecraft Local Server Manager** funciona principalmente en tu equipo. No hay
-cuentas de usuario, contraseñas ni almacenamiento en la nube. Esta política
-explica qué datos se guardan localmente, cuáles pueden enviarse y cómo
+**Local Server Manager** funciona principalmente en tu equipo. No hay
+cuentas de usuario, contraseÃ±as ni almacenamiento en la nube. Esta polÃ­tica
+explica quÃ© datos se guardan localmente, cuÃ¡les pueden enviarse y cÃ³mo
 eliminarlos.
 
 ---
 
-## Español
+## EspaÃ±ol
 
 ### 1. Responsable del tratamiento
 
 El responsable es el autor del proyecto, publicado en
-[github.com/hugoaldaa/minecraft-local-server-app](https://github.com/hugoaldaa/minecraft-local-server-app).
+[github.com/hugoaldaa/local-server-manager](https://github.com/hugoaldaa/local-server-manager).
 Para consultas o solicitudes, abre un *issue* en ese repositorio.
 
 ### 2. Datos que se guardan en tu equipo
 
 La app usa una base de datos SQLite (`app.db`) dentro de la carpeta de datos de
-la aplicación. No guarda servidores, ajustes ni estadísticas en archivos JSON.
+la aplicaciÃ³n. No guarda servidores, ajustes ni estadÃ­sticas en archivos JSON.
 Los archivos `.json` de versiones anteriores se leen una sola vez al migrar y se
-eliminan después de verificar la migración; se conserva una copia `app.db.bak` en
+eliminan despuÃ©s de verificar la migraciÃ³n; se conserva una copia `app.db.bak` en
 SQLite por si hubiera que recuperarla.
 
 | Archivo | Contenido |
 | --- | --- |
-| `app.db` | Servidores (nombre, ruta absoluta al `.jar` y a Java, RAM, argumentos JVM, versión de Minecraft, color y fecha de creación), preferencias (idioma, tema, escala, notificaciones, carpetas, retención), ajustes por servidor, muestras de CPU/RAM, eventos de entrada/salida con **nombre de jugador** y marca de tiempo, horas encendido, tiempos por jugador, eventos técnicos y hasta 100 errores con mensaje y traza de pila. |
-| `app.db-wal`, `app.db-shm` | Archivos temporales de SQLite mientras la app está abierta. |
-| `app.db.bak` | Copia de seguridad SQLite creada al migrar desde la versión anterior. |
+| `app.db` | Servidores (nombre, ruta absoluta al `.jar` y a Java, RAM, argumentos JVM, versiÃ³n de Minecraft, color y fecha de creaciÃ³n), preferencias (idioma, tema, escala, notificaciones, carpetas, retenciÃ³n), ajustes por servidor, muestras de CPU/RAM, eventos de entrada/salida con **nombre de jugador** y marca de tiempo, horas encendido, tiempos por jugador, eventos tÃ©cnicos y hasta 100 errores con mensaje y traza de pila. |
+| `app.db-wal`, `app.db-shm` | Archivos temporales de SQLite mientras la app estÃ¡ abierta. |
+| `app.db.bak` | Copia de seguridad SQLite creada al migrar desde la versiÃ³n anterior. |
 
 Solo si exportas manualmente un backup desde la app se genera un archivo JSON con
 todos esos datos; la app no lo usa para funcionar ni lo escribe por su cuenta.
 
-Retención por defecto: muestras de CPU/RAM 30 días, eventos y totales de
-jugadores 730 días, y errores 100 entradas. Los dos primeros periodos se pueden
+RetenciÃ³n por defecto: muestras de CPU/RAM 30 dÃ­as, eventos y totales de
+jugadores 730 dÃ­as, y errores 100 entradas. Los dos primeros periodos se pueden
 cambiar en Ajustes.
 
-Las copias de seguridad y los archivos de configuración de Minecraft
-(`server.properties`, whitelist, banlist, etc.) viven en la carpeta que tú
-elijas; la app no los sube a ningún servidor.
+Las copias de seguridad y los archivos de configuraciÃ³n de Minecraft
+(`server.properties`, whitelist, banlist, etc.) viven en la carpeta que tÃº
+elijas; la app no los sube a ningÃºn servidor.
 
-### 3. Datos que se envían
+### 3. Datos que se envÃ­an
 
-**Por defecto no se envía nada.** La app no incluye ningún endpoint de
+**Por defecto no se envÃ­a nada.** La app no incluye ningÃºn endpoint de
 analytics ni de errores.
 
 Solo se produce una salida de datos en estos casos:
 
-- Si se configura manualmente `analyticsEndpoint`, se envían por HTTPS los
-  eventos técnicos aceptados: `app_launch`, `server_created`,
+- Si se configura manualmente `analyticsEndpoint`, se envÃ­an por HTTPS los
+  eventos tÃ©cnicos aceptados: `app_launch`, `server_created`,
   `server_started`, `server_stopped`, `backup_created`, `backup_restored`,
-  `server_downloaded` y `analytics_enabled`, con valores pequeños como tiempo
-  de arranque, tiempo encendido, tamaño de copia, proveedor/versión o nombre de
+  `server_downloaded` y `analytics_enabled`, con valores pequeÃ±os como tiempo
+  de arranque, tiempo encendido, tamaÃ±o de copia, proveedor/versiÃ³n o nombre de
   archivo de la copia.
-- Si se configura manualmente `crashEndpoint`, se envían los informes de error.
+- Si se configura manualmente `crashEndpoint`, se envÃ­an los informes de error.
   No hay interfaz en la app para configurarlo.
 - La app contacta con GitHub para comprobar actualizaciones y con Mojang,
   Paper, Fabric o Forge para descargar servidores. Esos servicios pueden ver tu
-  dirección IP, pero no reciben datos de tus servidores ni de tus jugadores.
+  direcciÃ³n IP, pero no reciben datos de tus servidores ni de tus jugadores.
 
-Nunca se envían nombres de jugadores, IPs, contraseñas ni datos del servidor a
+Nunca se envÃ­an nombres de jugadores, IPs, contraseÃ±as ni datos del servidor a
 los endpoints de analytics/errores.
 
 ### 4. Base y finalidad
 
-- El funcionamiento local (guardar servidores, ajustes y estadísticas) es
+- El funcionamiento local (guardar servidores, ajustes y estadÃ­sticas) es
   necesario para prestar el servicio.
-- La telemetría opcional se basa en tu **consentimiento** y solo se activa si
+- La telemetrÃ­a opcional se basa en tu **consentimiento** y solo se activa si
   lo aceptas expresamente. Rechazarla borra los eventos locales guardados.
-- Los informes de error se guardan siempre en local para diagnóstico; solo se
-  envían si existe un endpoint configurado.
+- Los informes de error se guardan siempre en local para diagnÃ³stico; solo se
+  envÃ­an si existe un endpoint configurado.
 
 ### 5. Tus controles
 
-En **Ajustes → Privacidad y datos** puedes activar o desactivar la telemetría,
+En **Ajustes â†’ Privacidad y datos** puedes activar o desactivar la telemetrÃ­a,
 borrar los eventos de uso y limpiar los errores guardados. Al eliminar un
-servidor se borran también sus estadísticas.
+servidor se borran tambiÃ©n sus estadÃ­sticas.
 
 ### 6. Cambios
 
-Esta política puede actualizarse cuando cambien las funciones de la app. La
-versión publicada en el repositorio es la vigente.
+Esta polÃ­tica puede actualizarse cuando cambien las funciones de la app. La
+versiÃ³n publicada en el repositorio es la vigente.
 
 ---
 
@@ -89,7 +89,7 @@ versión publicada en el repositorio es la vigente.
 ### 1. Data controller
 
 The controller is the project author, published at
-[github.com/hugoaldaa/minecraft-local-server-app](https://github.com/hugoaldaa/minecraft-local-server-app).
+[github.com/hugoaldaa/local-server-manager](https://github.com/hugoaldaa/local-server-manager).
 For questions or requests, open an issue in that repository.
 
 ### 2. Data stored on your device
@@ -146,7 +146,7 @@ analytics/crash endpoints.
 
 ### 5. Your controls
 
-In **Settings → Privacy & data** you can enable or disable telemetry, clear
+In **Settings â†’ Privacy & data** you can enable or disable telemetry, clear
 usage events and clear stored errors. Deleting a server also deletes its
 statistics.
 

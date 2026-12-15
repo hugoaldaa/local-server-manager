@@ -28,15 +28,15 @@ function deadHours() {
   return deadHoursModule
 }
 
-// Auto-reinicio (2.1): máximo de reintentos consecutivos y espera entre ellos.
+// Auto-reinicio (2.1): mÃ¡ximo de reintentos consecutivos y espera entre ellos.
 // Un arranque manual o una parada voluntary resetean el contador.
 const RESTART_LIMIT = 3
 const RESTART_DELAY_MS = 4000
 const restartAttempts = {}
 const restartTimers = {}
 
-// ─── External process detection ───────────────────────────────────────────────
-// Detecta si un proceso Java está ejecutando un JAR específico (puede haber sido
+// â”€â”€â”€ External process detection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Detecta si un proceso Java estÃ¡ ejecutando un JAR especÃ­fico (puede haber sido
 // iniciado fuera de la app o antes de reiniciarla)
 function isJarRunning(jarPath) {
   return new Promise(resolve => {
@@ -70,9 +70,9 @@ function isJarRunning(jarPath) {
   })
 }
 
-// ─── Java version detection ───────────────────────────────────────────────────
-// java -version escribe por stderr. Solo se cachean los resultados válidos para
-// no penalizar una instalación que se arregle en caliente.
+// â”€â”€â”€ Java version detection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// java -version escribe por stderr. Solo se cachean los resultados vÃ¡lidos para
+// no penalizar una instalaciÃ³n que se arregle en caliente.
 const javaVersionCache = new Map()
 
 function detectJavaVersion(javaPath) {
@@ -110,11 +110,11 @@ function detectJavaVersion(javaPath) {
   })
 }
 
-// ─── Server process ──────────────────────────────────────────────────────────
+// â”€â”€â”€ Server process â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 async function startServer(serverId, acceptEula = false, isRestart = false, options = {}) {
-  if (activeServers[serverId]) return { ok: false, error: 'Ya está en ejecución' }
+  if (activeServers[serverId]) return { ok: false, error: 'Ya estÃ¡ en ejecuciÃ³n' }
   // Origen del arranque: los arranques internos de horas muertas usan una
-  // notificación propia en lugar de la genérica.
+  // notificaciÃ³n propia en lugar de la genÃ©rica.
   const startOrigin = options && options.origin === 'deadhours' ? 'deadhours' : 'manual'
   // Cancela un reinicio pendiente; un arranque manual reinicia el contador.
   if (restartTimers[serverId]) {
@@ -122,7 +122,7 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
     delete restartTimers[serverId]
   }
   if (!isRestart) delete restartAttempts[serverId]
-  // La configuración SIEMPRE sale del almacenamiento propio: el renderer no
+  // La configuraciÃ³n SIEMPRE sale del almacenamiento propio: el renderer no
   // puede inyectar javaPath/extraArgs arbitrarios.
   const config = getAllServersMap()[serverId]
   if (!config) return { ok: false, error: 'Servidor no encontrado' }
@@ -130,41 +130,41 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
   const { jarPath, javaPath, minRam, maxRam, extraArgs, mcVersion } = config
   const isForge = config.startType === 'forge'
   if (!isStr(jarPath)) return { ok: false, error: 'El servidor no tiene un .jar configurado' }
-  if (!fs.existsSync(jarPath)) return { ok: false, error: 'No se encontró el archivo .jar' }
+  if (!fs.existsSync(jarPath)) return { ok: false, error: 'No se encontrÃ³ el archivo .jar' }
   const serverDir = path.dirname(jarPath)
 
-  // Java mínimo requerido por la versión de Minecraft (≤1.16.5 → 8, 1.17–1.20.4 → 17, ≥1.20.5 → 21).
-  // Si no se conoce la versión (servidor importado a mano), se conserva el requisito de Java 17+.
+  // Java mÃ­nimo requerido por la versiÃ³n de Minecraft (â‰¤1.16.5 â†’ 8, 1.17â€“1.20.4 â†’ 17, â‰¥1.20.5 â†’ 21).
+  // Si no se conoce la versiÃ³n (servidor importado a mano), se conserva el requisito de Java 17+.
   const requiredJava = mcVersion ? minJavaFor(mcVersion) || 17 : 17
 
   const java = isStr(javaPath) && javaPath ? javaPath : 'java'
-  if (!isValidJavaPath(java)) return { ok: false, error: 'La ruta de Java no es válida. Usa "java" o una ruta absoluta a java/java.exe.' }
+  if (!isValidJavaPath(java)) return { ok: false, error: 'La ruta de Java no es vÃ¡lida. Usa "java" o una ruta absoluta a java/java.exe.' }
   const ver = await detectJavaVersion(java)
   if (!ver) return { ok: false, error: `No se pudo ejecutar "${java} -version". Instala Java ${requiredJava}+ o corrige la ruta de Java.` }
   if (ver.major < requiredJava) {
     return {
       ok: false,
-      error: `Minecraft ${mcVersion || 'desconocida'} requiere Java ${requiredJava}+ (detectado Java ${ver.major}). Cambia la ruta de Java en la configuración del servidor.`
+      error: `Minecraft ${mcVersion || 'desconocida'} requiere Java ${requiredJava}+ (detectado Java ${ver.major}). Cambia la ruta de Java en la configuraciÃ³n del servidor.`
     }
   }
 
-  // Comprobar el puerto antes de arrancar: el 25565 ocupado es el fallo más
-  // común. Si no se puede leer server.properties se asume el puerto por defecto.
+  // Comprobar el puerto antes de arrancar: el 25565 ocupado es el fallo mÃ¡s
+  // comÃºn. Si no se puede leer server.properties se asume el puerto por defecto.
   try {
     const propsRes = readProperties(serverDir)
     const port = parseServerPort(propsRes.ok ? propsRes.props : null)
     if (await isPortInUse(port)) {
       return {
         ok: false,
-        error: `El puerto ${port} ya está en uso. Cierra el programa que lo ocupa o cambia «server-port» en server.properties.`
+        error: `El puerto ${port} ya estÃ¡ en uso. Cierra el programa que lo ocupa o cambia Â«server-portÂ» en server.properties.`
       }
     }
   } catch (_) {
-    /* si la comprobación falla, se deja arrancar */
+    /* si la comprobaciÃ³n falla, se deja arrancar */
   }
 
-  // eula.txt: el primer arranque necesita aceptación explícita del usuario,
-  // salvo que «Aceptar la EULA automáticamente» esté activo en Ajustes.
+  // eula.txt: el primer arranque necesita aceptaciÃ³n explÃ­cita del usuario,
+  // salvo que Â«Aceptar la EULA automÃ¡ticamenteÂ» estÃ© activo en Ajustes.
   const eulaFile = path.join(serverDir, 'eula.txt')
   if (!fs.existsSync(eulaFile)) {
     const autoEula = settingsStore.get('autoEula') === true
@@ -172,7 +172,7 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
     try {
       fs.writeFileSync(
         eulaFile,
-        '# Aceptación de la EULA de Minecraft (https://aka.ms/MinecraftEULA)\n# Generado por Minecraft Local Server Manager\neula=true\n',
+        '# AceptaciÃ³n de la EULA de Minecraft (https://aka.ms/MinecraftEULA)\n# Generado por Local Server Manager\neula=true\n',
         'utf8'
       )
     } catch (err) {
@@ -187,7 +187,7 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
   let args
   if (isForge) {
     const forgeArgs = isStr(config.forgeArgs) ? config.forgeArgs : null
-    if (!forgeArgs || !fs.existsSync(forgeArgs)) return { ok: false, error: 'No se encontró la configuración de Forge (args)' }
+    if (!forgeArgs || !fs.existsSync(forgeArgs)) return { ok: false, error: 'No se encontrÃ³ la configuraciÃ³n de Forge (args)' }
     const userJvm = path.join(serverDir, 'user_jvm_args.txt')
     try {
       fs.writeFileSync(userJvm, `-Xms${minR}M\n-Xmx${maxR}M\n${extra.length ? extra.join('\n') + '\n' : ''}`, 'utf8')
@@ -203,16 +203,16 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
   try {
     const proc = spawn(java, args, { cwd: serverDir, shell: false })
     const startTime = Date.now()
-    // Últimas líneas de salida para diagnosticar un crash (2.4) sin guardar logs completos.
+    // Ãšltimas lÃ­neas de salida para diagnosticar un crash (2.4) sin guardar logs completos.
     const recentLines = []
     const pushLine = line => {
       recentLines.push(line)
       if (recentLines.length > 40) recentLines.shift()
     }
-    let notifiedReady = false // una sola notificación de arranque por sesión
+    let notifiedReady = false // una sola notificaciÃ³n de arranque por sesiÃ³n
 
-    // El stdin puede cerrarse (proceso muerto) y su 'error' es asíncrono:
-    // sin este handler sería un uncaughtException.
+    // El stdin puede cerrarse (proceso muerto) y su 'error' es asÃ­ncrono:
+    // sin este handler serÃ­a un uncaughtException.
     if (proc.stdin) proc.stdin.on('error', err => logCrash('server_stdin_error', err))
 
     proc.stdout.on('data', data => {
@@ -272,13 +272,13 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
         running.stopTimer = null
       }
       if (running) running.stopTime = stopTime
-      // Si estábamos esperando a que se vaciara la hora muerta, deja de esperar.
+      // Si estÃ¡bamos esperando a que se vaciara la hora muerta, deja de esperar.
       try {
         deadHours().handleServerStopped(serverId)
       } catch (err) {
         logCrash('deadhours_server_stopped_error', err)
       }
-      // Acumula el tiempo de esta sesión y guarda la parada (Fase 2).
+      // Acumula el tiempo de esta sesiÃ³n y guarda la parada (Fase 2).
       const run = getRunTime(serverId)
       const sessionStart = run && run.currentSessionStart ? run.currentSessionStart : stopTime
       const sessionMs = Math.max(0, stopTime - sessionStart)
@@ -311,33 +311,33 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
         return
       }
 
-      // Crash: diagnóstico (2.4) desde la consola o el crash-report reciente.
+      // Crash: diagnÃ³stico (2.4) desde la consola o el crash-report reciente.
       let diag = diagnoseText(recentLines.join('\n'))
       if (!diag) diag = diagnoseText(recentCrashReport(serverDir, startTime - 1000))
       if (diag) {
-        sendToRenderer('console-line', { serverId, text: `Diagnóstico: ${diag.message}`, type: 'error' })
+        sendToRenderer('console-line', { serverId, text: `DiagnÃ³stico: ${diag.message}`, type: 'error' })
         logCrash('server_crash_' + diag.id, new Error(diag.message))
       }
-      notify('server_crash', { name: config.name, detail: diag ? diag.message : `código ${code}` })
+      notify('server_crash', { name: config.name, detail: diag ? diag.message : `cÃ³digo ${code}` })
 
-      // Estos fallos no se arreglan solos: reintentar solo generaría ruido.
+      // Estos fallos no se arreglan solos: reintentar solo generarÃ­a ruido.
       const FATAL_DIAGNOSES = ['java_version', 'eula', 'port_in_use']
       if (diag && FATAL_DIAGNOSES.includes(diag.id)) {
         sendToRenderer('console-line', {
           serverId,
-          text: 'No se reintentará automáticamente: corrige el problema indicado y arranca el servidor de nuevo.',
+          text: 'No se reintentarÃ¡ automÃ¡ticamente: corrige el problema indicado y arranca el servidor de nuevo.',
           type: 'error'
         })
         delete restartAttempts[serverId]
         return
       }
 
-      // Auto-reinicio (2.1) con límite de reintentos consecutivos.
+      // Auto-reinicio (2.1) con lÃ­mite de reintentos consecutivos.
       const attempts = (restartAttempts[serverId] || 0) + 1
       if (attempts > RESTART_LIMIT) {
         sendToRenderer('console-line', {
           serverId,
-          text: `El servidor se ha caído ${RESTART_LIMIT} veces seguidas. No se reiniciará más automáticamente.`,
+          text: `El servidor se ha caÃ­do ${RESTART_LIMIT} veces seguidas. No se reiniciarÃ¡ mÃ¡s automÃ¡ticamente.`,
           type: 'error'
         })
         delete restartAttempts[serverId]
@@ -346,7 +346,7 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
       restartAttempts[serverId] = attempts
       sendToRenderer('console-line', {
         serverId,
-        text: `El servidor se ha caído (código ${code}). Reiniciando en ${RESTART_DELAY_MS / 1000}s... (intento ${attempts}/${RESTART_LIMIT})`,
+        text: `El servidor se ha caÃ­do (cÃ³digo ${code}). Reiniciando en ${RESTART_DELAY_MS / 1000}s... (intento ${attempts}/${RESTART_LIMIT})`,
         type: 'warn'
       })
       restartTimers[serverId] = setTimeout(() => {
@@ -361,7 +361,7 @@ async function startServer(serverId, acceptEula = false, isRestart = false, opti
     })
 
     activeServers[serverId] = { process: proc, startTime: Date.now(), players: new Set() }
-    // Guarda el inicio de la sesión actual sin borrar el tiempo acumulado.
+    // Guarda el inicio de la sesiÃ³n actual sin borrar el tiempo acumulado.
     saveRunTime(serverId, {
       startedAt: Date.now(),
       currentSessionStart: Date.now(),
@@ -383,19 +383,19 @@ async function stopServer(serverId, options = {}) {
   delete restartAttempts[serverId]
   const s = activeServers[serverId]
   if (!s) {
-    // ¿Está corriendo fuera de la app? Entonces no podemos detenerlo.
+    // Â¿EstÃ¡ corriendo fuera de la app? Entonces no podemos detenerlo.
     const server = getAllServersMap()[serverId]
     if (server && isStr(launchFingerprint(server))) {
       const pid = await isJarRunning(launchFingerprint(server))
-      if (pid) return { ok: false, error: 'Servidor iniciado fuera de la app: no se puede detener desde aquí' }
+      if (pid) return { ok: false, error: 'Servidor iniciado fuera de la app: no se puede detener desde aquÃ­' }
     }
-    return { ok: false, error: 'No está en ejecución' }
+    return { ok: false, error: 'No estÃ¡ en ejecuciÃ³n' }
   }
   const stopOrigin = options && options.origin === 'deadhours' ? 'deadhours' : 'manual'
   s.stopping = true
   s.stopOrigin = stopOrigin
-  // El apagado por horas muertas registra su propia notificación al salir el
-  // proceso, para no duplicar el «Servidor detenido» genérico.
+  // El apagado por horas muertas registra su propia notificaciÃ³n al salir el
+  // proceso, para no duplicar el Â«Servidor detenidoÂ» genÃ©rico.
   if (stopOrigin !== 'deadhours') insertNotificacion(serverId, 'stop', 'Servidor detenido')
   try {
     writeStdin(s.process, 'stop\n')
@@ -433,12 +433,12 @@ async function sendCommand(serverId, cmd) {
     const server = getAllServersMap()[serverId]
     if (server && isStr(launchFingerprint(server))) {
       const pid = await isJarRunning(launchFingerprint(server))
-      if (pid) return { ok: false, error: 'Servidor iniciado fuera de la app: la consola no está conectada' }
+      if (pid) return { ok: false, error: 'Servidor iniciado fuera de la app: la consola no estÃ¡ conectada' }
     }
-    return { ok: false, error: 'El servidor no está en ejecución' }
+    return { ok: false, error: 'El servidor no estÃ¡ en ejecuciÃ³n' }
   }
   try {
-    if (!writeStdin(s.process, cmd + '\n')) return { ok: false, error: 'La consola del servidor no está disponible' }
+    if (!writeStdin(s.process, cmd + '\n')) return { ok: false, error: 'La consola del servidor no estÃ¡ disponible' }
     return { ok: true }
   } catch (err) {
     logCrash('server_stdin_error', err)
@@ -454,7 +454,7 @@ function classifyLine(line) {
   return 'info'
 }
 
-// ─── IPC ─────────────────────────────────────────────────────────────────────
+// â”€â”€â”€ IPC â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function sanitizeServerFields(input) {
   const out = {}
   if (isStr(input.name)) out.name = cleanText(input.name, 40) || 'Servidor'
@@ -494,7 +494,7 @@ function buildServerRecord(input) {
     mcVersion: fields.mcVersion || null,
     createdAt: Date.now()
   }
-  // Servidores Forge (1.17+): arrancan vía @args en lugar de «-jar».
+  // Servidores Forge (1.17+): arrancan vÃ­a @args en lugar de Â«-jarÂ».
   if (input.startType === 'forge' && isStr(input.forgeArgs)) {
     record.startType = 'forge'
     record.forgeArgs = path.resolve(input.forgeArgs)
@@ -503,7 +503,7 @@ function buildServerRecord(input) {
 }
 
 // Ruta con la que identificar un servidor externo: el JAR o, en Forge, el
-// fichero de argumentos (aparece en la línea de comandos del proceso java).
+// fichero de argumentos (aparece en la lÃ­nea de comandos del proceso java).
 function launchFingerprint(server) {
   if (server && server.startType === 'forge' && isStr(server.forgeArgs)) return server.forgeArgs
   return server && server.jarPath
@@ -513,7 +513,7 @@ function registerServersIpc() {
   ipcMain.handle('servers:list', () => Object.values(getAllServersMap()))
 
   ipcMain.handle('servers:create', (_, input) => {
-    if (!isPlainObject(input)) return { ok: false, error: 'Datos inválidos' }
+    if (!isPlainObject(input)) return { ok: false, error: 'Datos invÃ¡lidos' }
     const fields = sanitizeServerFields(input)
     if (!isStr(fields.jarPath)) return { ok: false, error: 'Selecciona el archivo .jar' }
     const map = getAllServersMap()
@@ -526,7 +526,7 @@ function registerServersIpc() {
   })
 
   ipcMain.handle('servers:update', (_, { serverId, data } = {}) => {
-    if (!isStr(serverId) || !isPlainObject(data)) return { ok: false, error: 'Datos inválidos' }
+    if (!isStr(serverId) || !isPlainObject(data)) return { ok: false, error: 'Datos invÃ¡lidos' }
     const map = getAllServersMap()
     if (!map[serverId]) return { ok: false, error: 'Servidor no encontrado' }
     // Solo campos editables: id/createdAt no se pueden sobrescribir
@@ -536,9 +536,9 @@ function registerServersIpc() {
   })
 
   ipcMain.handle('servers:delete', (_, serverId) => {
-    if (!isStr(serverId)) return { ok: false, error: 'Datos inválidos' }
+    if (!isStr(serverId)) return { ok: false, error: 'Datos invÃ¡lidos' }
     const map = getAllServersMap()
-    if (activeServers[serverId]) return { ok: false, error: 'Detén el servidor antes de eliminarlo' }
+    if (activeServers[serverId]) return { ok: false, error: 'DetÃ©n el servidor antes de eliminarlo' }
     if (restartTimers[serverId]) {
       clearTimeout(restartTimers[serverId])
       delete restartTimers[serverId]
@@ -547,7 +547,7 @@ function registerServersIpc() {
     delete map[serverId]
     saveServerMap(map)
     serverMapEvents.emit('changed', serverId, 'delete')
-    // Las estadísticas y notificaciones propias de este servidor también se descartan.
+    // Las estadÃ­sticas y notificaciones propias de este servidor tambiÃ©n se descartan.
     deleteServerStats(serverId)
     clearNotificaciones(serverId)
     return { ok: true }
@@ -556,7 +556,7 @@ function registerServersIpc() {
   ipcMain.handle('servers:get', (_, serverId) => (isStr(serverId) ? getAllServersMap()[serverId] || null : null))
 
   ipcMain.handle('server:start', async (_, { serverId, acceptEula } = {}) => {
-    if (!isStr(serverId)) return { ok: false, error: 'Datos inválidos' }
+    if (!isStr(serverId)) return { ok: false, error: 'Datos invÃ¡lidos' }
     const res = await startServer(serverId, acceptEula === true)
     // Un encendido manual dentro de una hora muerta cancela esa franja por hoy.
     if (res && res.ok) {
@@ -566,9 +566,9 @@ function registerServersIpc() {
     }
     return res
   })
-  ipcMain.handle('server:stop', (_, serverId) => (isStr(serverId) ? stopServer(serverId) : { ok: false, error: 'Datos inválidos' }))
+  ipcMain.handle('server:stop', (_, serverId) => (isStr(serverId) ? stopServer(serverId) : { ok: false, error: 'Datos invÃ¡lidos' }))
   ipcMain.handle('server:command', (_, { serverId, cmd } = {}) => {
-    if (!isStr(serverId) || typeof cmd !== 'string' || !cmd.trim()) return { ok: false, error: 'Comando inválido' }
+    if (!isStr(serverId) || typeof cmd !== 'string' || !cmd.trim()) return { ok: false, error: 'Comando invÃ¡lido' }
     return sendCommand(serverId, cmd.trim())
   })
   ipcMain.handle('server:status', async (_, serverId) => {
@@ -581,15 +581,15 @@ function registerServersIpc() {
     return { running: false }
   })
 
-  // Validación de Java para la UI (diagnóstico / formulario de servidores)
+  // ValidaciÃ³n de Java para la UI (diagnÃ³stico / formulario de servidores)
   ipcMain.handle('java:check', async (_, p) => {
     const target = isStr(p) && p ? p : 'java'
-    if (!isValidJavaPath(target)) return { ok: false, error: 'La ruta de Java no es válida. Usa "java" o una ruta absoluta a java/java.exe.' }
+    if (!isValidJavaPath(target)) return { ok: false, error: 'La ruta de Java no es vÃ¡lida. Usa "java" o una ruta absoluta a java/java.exe.' }
     const ver = await detectJavaVersion(target)
-    return ver ? { ok: true, path: target, ...ver } : { ok: false, path: target, error: 'No se pudo detectar la versión' }
+    return ver ? { ok: true, path: target, ...ver } : { ok: false, path: target, error: 'No se pudo detectar la versiÃ³n' }
   })
 
-  // Caché corta: evita lanzar un proceso PowerShell/pgrep por servidor en
+  // CachÃ© corta: evita lanzar un proceso PowerShell/pgrep por servidor en
   // cada refresco de la UI.
   let statusAllCache = { at: 0, value: null }
   ipcMain.handle('server:statusAll', async () => {
@@ -611,7 +611,7 @@ function registerServersIpc() {
   })
 }
 
-// Nota: la validación de rutas compartida vive en validate.js (isServerDir…)
+// Nota: la validaciÃ³n de rutas compartida vive en validate.js (isServerDirâ€¦)
 module.exports = {
   registerServersIpc,
   stopAllServers,

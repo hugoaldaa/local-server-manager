@@ -1,14 +1,14 @@
 {
-  "name": "minecraft-local-server-app",
+  "name": "local-server-manager",
   "version": "2.7.4",
-  "description": "Minecraft Local Server Manager",
-  "desktopName": "Minecraft-Local-Server-Manager.desktop",
+  "description": "Local Server Manager",
+  "desktopName": "Local-Server-Manager.desktop",
   "license": "MIT",
   "author": "hugoaldaa",
-  "homepage": "https://github.com/hugoaldaa/minecraft-local-server-app",
+  "homepage": "https://github.com/hugoaldaa/local-server-manager",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hugoaldaa/minecraft-local-server-app.git"
+    "url": "https://github.com/hugoaldaa/local-server-manager.git"
   },
   "main": "main/index.js",
   "scripts": {
@@ -45,8 +45,8 @@
   },
   "build": {
     "appId": "com.minecraftmanager.app",
-    "productName": "Minecraft Local Server Manager",
-    "artifactName": "Minecraft-Local-Server-Manager.${ext}",
+    "productName": "Local Server Manager",
+    "artifactName": "Local-Server-Manager.${ext}",
     "publish": {
       "provider": "github",
       "releaseType": "release"
@@ -70,16 +70,16 @@
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "Minecraft Manager",
+      "shortcutName": "Local Server Manager",
       "installerIcon": "assets/icon.ico",
       "uninstallerIcon": "assets/icon.ico"
     },
     "appx": {
-      "applicationId": "MinecraftLocalServerManager",
+      "applicationId": "LocalServerManager",
       "identityName": "hugoaldaa.MinecraftLocalServerManager",
       "publisher": "CN=CA5C804E-7890-44AE-843D-9BDDCA65DEFD",
       "publisherDisplayName": "hugoaldaa",
-      "displayName": "Minecraft Local Server Manager",
+      "displayName": "Local Server Manager",
       "languages": [
         "en-US",
         "es-ES"

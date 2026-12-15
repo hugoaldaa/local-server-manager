@@ -1,12 +1,12 @@
-# Minecraft Local Server Manager
+# Local Server Manager
 
 A desktop application for managing local Minecraft servers.  
 Compatible with Vanilla, Paper, Spigot, Bukkit, Fabric and Forge.
 
-User documentation lives in the [user guide](https://minecraft-local-server-app.vercel.app/docs/),
+User documentation lives in the [user guide](https://local-server-manager.vercel.app/docs/),
 available in Spanish and English.
 
-![Minecraft Local Server Manager landing page preview](docs/screenshots/landing-hero.png)
+![Local Server Manager landing page preview](docs/screenshots/landing-hero.png)
 
 ## Features
 
@@ -48,33 +48,33 @@ configured (Java 8/17/21 depending on the version).
 
 ## Requirements
 
-- Java (JRE) installed, to run the Minecraft servers. The required version depends on the Minecraft version: Java 8 for 1.16.5 and older, Java 17 for 1.17–1.20.4, Java 21 for 1.20.5 and newer.
+- Java (JRE) installed, to run the Minecraft servers. The required version depends on the Minecraft version: Java 8 for 1.16.5 and older, Java 17 for 1.17â€“1.20.4, Java 21 for 1.20.5 and newer.
 - Windows 10+ or a 64-bit Linux distribution.
 
 ## Download
 
-Grab the latest release from the [releases page](https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest).
+Grab the latest release from the [releases page](https://github.com/hugoaldaa/local-server-manager/releases/latest).
 
 ### Windows
 
-Download `Minecraft-Local-Server-Manager.exe` and run the installer.
+Download `Local-Server-Manager.exe` and run the installer.
 
 ### Linux (x64)
 
-- **AppImage** - `Minecraft-Local-Server-Manager.AppImage`: no installation needed.
+- **AppImage** - `Local-Server-Manager.AppImage`: no installation needed.
 
   ```bash
-  chmod +x Minecraft-Local-Server-Manager.AppImage
-  ./Minecraft-Local-Server-Manager.AppImage
+  chmod +x Local-Server-Manager.AppImage
+  ./Local-Server-Manager.AppImage
   ```
 
   The app registers itself as an installed app on first run, so it shows up in the
   application menu with its own icon.
 
-- **Debian / Ubuntu** - `Minecraft-Local-Server-Manager.deb`:
+- **Debian / Ubuntu** - `Local-Server-Manager.deb`:
 
   ```bash
-  sudo apt install ./Minecraft-Local-Server-Manager.deb
+  sudo apt install ./Local-Server-Manager.deb
   ```
 
   Updates for the `.deb` come from your package manager, not from the app.
@@ -94,7 +94,7 @@ the hash printed by PowerShell with the `.exe` line in `SHA256SUMS`:
 
 ```powershell
 Get-Content SHA256SUMS | Select-String '\.exe'
-Get-FileHash .\Minecraft-Local-Server-Manager.exe -Algorithm SHA256
+Get-FileHash .\Local-Server-Manager.exe -Algorithm SHA256
 ```
 
 Both hashes must match exactly. This is especially useful while the Windows
@@ -103,8 +103,8 @@ installer is not code-signed yet (see `FIRMADO_SIGNPATH.md`).
 ## Notes
 
 - The AppImage is self-contained and can update itself from inside the app.
-- Server files, backups and settings are stored in `%APPDATA%\minecraft-local-server-app`
-  on Windows and in `~/.config/minecraft-local-server-app` on Linux.
+- Server files, backups and settings are stored in `%APPDATA%\local-server-manager`
+  on Windows and in `~/.config/local-server-manager` on Linux.
 
 ## Security
 
@@ -119,13 +119,13 @@ problem.
 ### Requirements
 
 - Node.js 22 or newer, with npm (CI uses Node 22).
-- Java (JRE) if you want to run servers from a dev build. The required version depends on the Minecraft version: Java 8 for 1.16.5 and older, Java 17 for 1.17–1.20.4, Java 21 for 1.20.5 and newer.
+- Java (JRE) if you want to run servers from a dev build. The required version depends on the Minecraft version: Java 8 for 1.16.5 and older, Java 17 for 1.17â€“1.20.4, Java 21 for 1.20.5 and newer.
 
 ### Getting started
 
 ```bash
-git clone https://github.com/hugoaldaa/minecraft-local-server-app.git
-cd minecraft-local-server-app
+git clone https://github.com/hugoaldaa/local-server-manager.git
+cd local-server-manager
 npm install
 npm start        # run the app with Electron
 npm run dev      # same, passing the --dev flag
@@ -137,7 +137,7 @@ npm run dev      # same, passing the --dev flag
 npm run lint          # ESLint (flat config in eslint.config.js)
 npm run lint:fix      # auto-fix what can be fixed
 npm test              # Node's built-in test runner (test/*.test.js)
-npm run smoke         # Main-process smoke tests (create → start → stop)
+npm run smoke         # Main-process smoke tests (create â†’ start â†’ stop)
 npm run format        # Prettier, writes the files
 npm run format:check  # Prettier, check only
 ```
@@ -184,7 +184,7 @@ Releases are cut with `npm run release`; see [RELEASE_GUIDE.md](RELEASE_GUIDE.md
 | `main/crash.js`     | Local log of uncaught errors and unhandled rejections                      |
 | `preload.js`        | `contextBridge` API exposed to the renderer as `window.api`                |
 | `src/`              | Renderer: `index.html` (strict CSP), `renderer.js` (shared state), modules in `src/renderer/`, CSS in `src/css/` |
-| `test/`             | Unit tests run with `node --test` (validate, properties, servers, i18n…)    |
+| `test/`             | Unit tests run with `node --test` (validate, properties, servers, i18nâ€¦)    |
 | `assets/`           | App icons and fonts used by the builds                                     |
 | `web/`              | Static landing page and user guide, deployed separately on Vercel          |
 | `web/docs/`         | Generated user guide (`npm run docs:build`); do not edit by hand           |
@@ -215,7 +215,7 @@ Releases are cut with `npm run release`; see [RELEASE_GUIDE.md](RELEASE_GUIDE.md
 The app runs entirely locally: servers, backups, console and settings never
 leave your machine. Usage analytics are optional and **off by default**.
 The full policy is in [PRIVACY.md](PRIVACY.md) and can also be opened inside
-the app from the consent screen and **Settings → Privacy & data**.
+the app from the consent screen and **Settings â†’ Privacy & data**.
 
 ### Consent
 
@@ -224,7 +224,7 @@ the app from the consent screen and **Settings → Privacy & data**.
   consent screen before you can continue.
 - Declining deletes any locally stored analytics events.
 - You can change your choice at any time from the **Ajustes** (Settings)
-  screen with the "Envío de datos anónimos" toggle.
+  screen with the "EnvÃ­o de datos anÃ³nimos" toggle.
 
 ### What is collected after you opt in
 

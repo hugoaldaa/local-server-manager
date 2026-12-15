@@ -1,6 +1,6 @@
 # Installer return codes
 
-Minecraft Local Server Manager for Windows is built with
+Local Server Manager for Windows is built with
 [electron-builder](https://www.electron.build/) using the **NSIS** target. This
 page documents the exit codes returned by the installer so the Microsoft Store
 can map installation outcomes correctly.
@@ -10,7 +10,7 @@ can map installation outcomes correctly.
 The Microsoft Store runs the installer in silent mode with:
 
 ```text
-Minecraft-Local-Server-Manager.exe /S
+Local-Server-Manager.exe /S
 ```
 
 `/S` is the standard NSIS silent switch (capital `S`). The installer does not

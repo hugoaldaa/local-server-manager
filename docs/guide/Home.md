@@ -1,10 +1,10 @@
-# Minecraft Local Server Manager
+# Local Server Manager
 
 A desktop app to create, run and manage local Minecraft servers on Windows and
 Linux. It works with **Vanilla, Paper, Spigot, Bukkit, Fabric and Forge**, and
 keeps servers, backups, console and statistics on your own machine.
 
-[Download the latest release](https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest)
+[Download the latest release](https://github.com/hugoaldaa/local-server-manager/releases/latest)
 
 ## What it does
 
@@ -28,13 +28,13 @@ keeps servers, backups, console and statistics on your own machine.
 
 - A 64-bit Windows 10+ or Linux distribution.
 - Java (JRE) installed: Java 8 for Minecraft 1.16.5 and older, Java 17 for
-  1.17–1.20.4 and Java 21 for 1.20.5 and newer.
+  1.17â€“1.20.4 and Java 21 for 1.20.5 and newer.
 - The app does **not** need Node.js or npm to run; those are only required to
   build it from source.
 
 ## Start here
 
-| I want to… | Read |
+| I want toâ€¦ | Read |
 | --- | --- |
 | Install the app | [Installation](Installation) |
 | Create my first server | [Quick start](Quick-Start) |
@@ -49,9 +49,9 @@ keeps servers, backups, console and statistics on your own machine.
 
 ## Project links
 
-- [Source code](https://github.com/hugoaldaa/minecraft-local-server-app)
-- [Releases and changelog](https://github.com/hugoaldaa/minecraft-local-server-app/releases)
-- [Report a bug or request a feature](https://github.com/hugoaldaa/minecraft-local-server-app/issues)
-- [Contributing guide](https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/CONTRIBUTING.md)
-- [Security policy](https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md)
-- [Privacy policy](https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/PRIVACY.md)
+- [Source code](https://github.com/hugoaldaa/local-server-manager)
+- [Releases and changelog](https://github.com/hugoaldaa/local-server-manager/releases)
+- [Report a bug or request a feature](https://github.com/hugoaldaa/local-server-manager/issues)
+- [Contributing guide](https://github.com/hugoaldaa/local-server-manager/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/hugoaldaa/local-server-manager/blob/main/SECURITY.md)
+- [Privacy policy](https://github.com/hugoaldaa/local-server-manager/blob/main/PRIVACY.md)

@@ -9,32 +9,32 @@
 | Minecraft version | Minimum Java |
 | --- | --- |
 | 1.16.5 and older | Java 8 |
-| 1.17 – 1.20.4 | Java 17 |
+| 1.17 â€“ 1.20.4 | Java 17 |
 | 1.20.5 and newer | Java 21 |
 
-You can use a different Java per server from **Configuration → Java path**. If
-you leave it empty, the app uses the default Java configured in **Settings →
+You can use a different Java per server from **Configuration â†’ Java path**. If
+you leave it empty, the app uses the default Java configured in **Settings â†’
 Servers** or the one available on your `PATH`.
 
 ## Windows
 
-1. Download `Minecraft-Local-Server-Manager.exe` from the
-   [latest release](https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest).
+1. Download `Local-Server-Manager.exe` from the
+   [latest release](https://github.com/hugoaldaa/local-server-manager/releases/latest).
 2. Run the installer and choose the installation folder if you want.
-3. Launch **Minecraft Manager** from the Start menu or the desktop shortcut.
+3. Launch **Local Server Manager** from the Start menu or the desktop shortcut.
 
 The installer is **not code-signed yet**, so Windows SmartScreen may show a
 warning. You can verify the download before running it (see
 [Verifying the download](#verifying-the-download)) and read the signing notes in
-[`FIRMADO_SIGNPATH.md`](https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/FIRMADO_SIGNPATH.md).
+[`FIRMADO_SIGNPATH.md`](https://github.com/hugoaldaa/local-server-manager/blob/main/FIRMADO_SIGNPATH.md).
 
 ## Linux
 
 ### AppImage (recommended)
 
 ```bash
-chmod +x Minecraft-Local-Server-Manager.AppImage
-./Minecraft-Local-Server-Manager.AppImage
+chmod +x Local-Server-Manager.AppImage
+./Local-Server-Manager.AppImage
 ```
 
 The AppImage is self-contained. On first run it registers itself as an installed
@@ -44,7 +44,7 @@ itself from inside the app.
 ### Debian / Ubuntu (.deb)
 
 ```bash
-sudo apt install ./Minecraft-Local-Server-Manager.deb
+sudo apt install ./Local-Server-Manager.deb
 ```
 
 Updates for the `.deb` come from your package manager, not from the app.
@@ -53,8 +53,8 @@ Updates for the `.deb` come from your package manager, not from the app.
 
 | Platform | Folder |
 | --- | --- |
-| Windows | `%APPDATA%\minecraft-local-server-app` |
-| Linux | `~/.config/minecraft-local-server-app` |
+| Windows | `%APPDATA%\local-server-manager` |
+| Linux | `~/.config/local-server-manager` |
 
 That folder contains `app.db` (SQLite) with your servers, settings and
 statistics, plus the `app.db.bak` copy created when migrating from an older
@@ -81,7 +81,7 @@ On Windows, compare the hash printed by PowerShell with the `.exe` line in
 
 ```powershell
 Get-Content SHA256SUMS | Select-String '\.exe'
-Get-FileHash .\Minecraft-Local-Server-Manager.exe -Algorithm SHA256
+Get-FileHash .\Local-Server-Manager.exe -Algorithm SHA256
 ```
 
 Both hashes must match exactly. This matters especially while the Windows
@@ -91,7 +91,7 @@ installer is not code-signed.
 
 On first launch the app may show a consent screen about optional anonymous
 usage data. Telemetry is **off by default** and declining deletes any locally
-stored events. You can change your choice later in **Settings → Privacy &
+stored events. You can change your choice later in **Settings â†’ Privacy &
 data**.
 
 After that you land on **My servers**. Continue with

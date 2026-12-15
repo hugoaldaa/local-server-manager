@@ -2,10 +2,10 @@
 
 ## Supported versions
 
-Minecraft Local Server Manager is a rolling-release desktop app: only the
-latest published version receives security fixes. Update from **Settings →
+Local Server Manager is a rolling-release desktop app: only the
+latest published version receives security fixes. Update from **Settings â†’
 Updates** (AppImage) or install the newest release from the
-[releases page](https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest).
+[releases page](https://github.com/hugoaldaa/local-server-manager/releases/latest).
 
 | Version | Supported          |
 | ------- | ------------------ |
@@ -21,14 +21,14 @@ Please **do not open a public issue** for a security problem.
 
 Use GitHub's private vulnerability reporting:
 
-<https://github.com/hugoaldaa/minecraft-local-server-app/security/advisories/new>
+<https://github.com/hugoaldaa/local-server-manager/security/advisories/new>
 
 If the form is not available, open a minimal issue asking the maintainer for a
 private channel, **without technical details**, and wait for a reply.
 
 Include as much of the following as you can:
 
-- Affected version (shown in **Settings → Information**) and platform
+- Affected version (shown in **Settings â†’ Information**) and platform
   (Windows 10/11, Linux distribution and architecture).
 - A clear description of the issue and its impact.
 - Steps to reproduce, or a proof of concept.

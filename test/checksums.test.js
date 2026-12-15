@@ -1,4 +1,4 @@
-// Fase 4: el fichero SHA256SUMS debe ser verificable con `sha256sum -c`.
+﻿// Fase 4: el fichero SHA256SUMS debe ser verificable con `sha256sum -c`.
 const { test } = require('node:test')
 const assert = require('node:assert/strict')
 const crypto = require('node:crypto')
@@ -20,8 +20,8 @@ test('formatChecksum usa el formato de dos espacios de sha256sum', async () => {
 test('generateChecksums calcula el hash real y filtra por plataforma', async () => {
   const { generateChecksums } = await checksumsPromise
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-sums-'))
-  const exe = 'Minecraft-Local-Server-Manager.exe'
-  const appimage = 'Minecraft-Local-Server-Manager.AppImage'
+  const exe = 'Local-Server-Manager.exe'
+  const appimage = 'Local-Server-Manager.AppImage'
   fs.writeFileSync(path.join(dir, exe), 'instalador', 'utf8')
   fs.writeFileSync(path.join(dir, appimage), 'appimage', 'utf8')
   // Un archivo auxiliar no debe acabar en SHA256SUMS.
@@ -47,8 +47,8 @@ test('generateChecksums calcula el hash real y filtra por plataforma', async () 
 test('combineChecksums une los parciales sin duplicados y ordenado', async () => {
   const { combineChecksums } = await checksumsPromise
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mc-sums-'))
-  const exe = 'Minecraft-Local-Server-Manager.exe'
-  const deb = 'Minecraft-Local-Server-Manager.deb'
+  const exe = 'Local-Server-Manager.exe'
+  const deb = 'Local-Server-Manager.deb'
   fs.writeFileSync(path.join(dir, 'SHA256SUMS-win.txt'), `${hashOf('exe')}  ${exe}\n`)
   fs.writeFileSync(path.join(dir, 'SHA256SUMS-linux.txt'), `${hashOf('deb')}  ${deb}\n`)
   try {

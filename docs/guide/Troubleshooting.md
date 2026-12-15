@@ -4,11 +4,11 @@
 
 Check, in this order:
 
-1. **Java**: the version must match the Minecraft version — Java 8 for 1.16.5
-   and older, Java 17 for 1.17–1.20.4, Java 21 for 1.20.5 and newer. Install the
-   right JRE and, if needed, set its path in **Configuration → Java path**.
+1. **Java**: the version must match the Minecraft version â€” Java 8 for 1.16.5
+   and older, Java 17 for 1.17â€“1.20.4, Java 21 for 1.20.5 and newer. Install the
+   right JRE and, if needed, set its path in **Configuration â†’ Java path**.
 2. **EULA**: Vanilla and Paper refuse to start until `eula.txt` exists. Accept
-   the prompt on first start, or enable **Settings → Servers → Accept the EULA
+   the prompt on first start, or enable **Settings â†’ Servers â†’ Accept the EULA
    automatically**.
 3. **Port in use**: another server or program already owns the port. Change
    `server-port` in **Properties** or stop the other process. The app checks
@@ -22,7 +22,7 @@ Check, in this order:
 The app writes a plain-language diagnosis for common crashes and tries up to 3
 automatic restarts.
 
-## The server card says “External”
+## The server card says â€œExternalâ€
 
 The JAR was started outside the app, so the app can see the process but cannot
 attach to its console. Stop it from its terminal, then start it from the app.
@@ -35,7 +35,7 @@ attach to its console. Stop it from its terminal, then start it from the app.
 
 ## The first start asks about the EULA every time
 
-Accept it once, or enable **Settings → Servers → Accept the EULA automatically**.
+Accept it once, or enable **Settings â†’ Servers â†’ Accept the EULA automatically**.
 If the server folder is read-only, the app cannot create `eula.txt`.
 
 ## Players cannot connect
@@ -51,11 +51,11 @@ If the server folder is read-only, the app cannot create `eula.txt`.
 - The app rejects archives with unsafe paths (zip-slip) and keeps the current
   files if extraction fails.
 - If the ZIP is corrupt, try another backup. Backups live in the folder shown in
-  **Backups** / **Settings → Backups**.
+  **Backups** / **Settings â†’ Backups**.
 
 ## Desktop notifications do not appear
 
-- Check the global switches in **Settings → General → Notifications**.
+- Check the global switches in **Settings â†’ General â†’ Notifications**.
 - Check your OS notification settings and do-not-disturb mode.
 - On Linux, the desktop environment needs a notification daemon (the `.deb`
   depends on `libnotify4`).
@@ -70,26 +70,26 @@ If the server folder is read-only, the app cannot create `eula.txt`.
 
 ## Updates
 
-- “Automatic checks only work in the installed app”: run the packaged build, not
+- â€œAutomatic checks only work in the installed appâ€: run the packaged build, not
   `npm start`.
 - The `.deb` does not self-update; use your package manager.
 - You can always install the latest release manually from the
-  [releases page](https://github.com/hugoaldaa/minecraft-local-server-app/releases/latest).
+  [releases page](https://github.com/hugoaldaa/local-server-manager/releases/latest).
 - The Windows installer is not code-signed yet; verify the SHA-256 hash before
   running it.
 
 ## Where are the logs?
 
 - **Console** tab: live server output.
-- **Settings → Information → Errors**: the app's recent crash reports.
+- **Settings â†’ Information â†’ Errors**: the app's recent crash reports.
 - The server folder: `logs/latest.log` is the Minecraft server log.
 - App data folder:
-  - Windows: `%APPDATA%\minecraft-local-server-app`
-  - Linux: `~/.config/minecraft-local-server-app`
+  - Windows: `%APPDATA%\local-server-manager`
+  - Linux: `~/.config/local-server-manager`
 
 ## Reset the app without losing servers
 
-Use **Settings → Privacy & data → Export all data** first. To start from a clean
+Use **Settings â†’ Privacy & data â†’ Export all data** first. To start from a clean
 database, close the app and rename `app.db` (and its `-wal`/`-shm` files) in the
 app-data folder. The app will create a new one on next launch. Your server
 folders and backups are not touched, but the app will no longer list them until
@@ -98,13 +98,13 @@ you add them again.
 ## Still stuck?
 
 Open an issue at
-<https://github.com/hugoaldaa/minecraft-local-server-app/issues> with:
+<https://github.com/hugoaldaa/local-server-manager/issues> with:
 
-- App version (**Settings → Information**).
+- App version (**Settings â†’ Information**).
 - OS and version, and the Java version.
 - Steps to reproduce, expected result and actual result.
 - Relevant console output or error text, **with personal data removed**.
 
 For security problems, follow the
-[security policy](https://github.com/hugoaldaa/minecraft-local-server-app/blob/main/SECURITY.md)
+[security policy](https://github.com/hugoaldaa/local-server-manager/blob/main/SECURITY.md)
 instead of opening a public issue.

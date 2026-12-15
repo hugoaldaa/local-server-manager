@@ -1,14 +1,14 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   Minecraft Local Server Manager — hoja de estilos
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Local Server Manager â€” hoja de estilos
    Identidad visual compartida con la web (web/index.html), tema oscuro.
 
    Paleta: Pergamino/tierra/verde de la web en su variante oscura.
-   Tipografías: Silkscreen (pixel) para títulos y botones,
+   TipografÃ­as: Silkscreen (pixel) para tÃ­tulos y botones,
                 IBM Plex Sans para texto, IBM Plex Mono para consola y datos.
    Formas: bordes duros de 2px, esquinas de 2px, sombras desplazadas de bloque.
-   ═══════════════════════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-/* ── Fuentes (empaquetadas en assets/fonts, sin conexión a internet) ── */
+/* â”€â”€ Fuentes (empaquetadas en assets/fonts, sin conexiÃ³n a internet) â”€â”€ */
 @font-face {
   font-family: 'Silkscreen';
   font-style: normal;
@@ -80,7 +80,7 @@
   --accent3: #4e8f2c;
   --accent-ink: #10200a;
 
-  /* Semánticos */
+  /* SemÃ¡nticos */
   --danger: #c2362b;
   --danger-deep: #8f231b;
   --danger-text: #e2685c;
@@ -94,7 +94,7 @@
   --text-inverse: #fff;
   --win-ink: #cfe3c4;
 
-  /* Líneas */
+  /* LÃ­neas */
   --line: #2c352d;
   --line2: #3a463b;
 
@@ -105,7 +105,7 @@
   --radius: 2px;
   --radius-lg: 2px;
 
-  /* Tipografías */
+  /* TipografÃ­as */
   --font: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --pixel: 'Silkscreen', 'Courier New', monospace;
   --mono: 'IBM Plex Mono', 'Consolas', 'Courier New', monospace;
@@ -116,7 +116,7 @@
   --shadow-lg: 8px 8px 0 var(--dirt);
 }
 
-/* ── Tema claro: misma paleta de la web (pergamino/tierra/hierba) ── */
+/* â”€â”€ Tema claro: misma paleta de la web (pergamino/tierra/hierba) â”€â”€ */
 :root[data-theme='light'] {
   color-scheme: light;
 
@@ -132,7 +132,7 @@
   --accent3: #2f5c19;
   --accent-ink: #f4fbe9;
 
-  /* Semánticos */
+  /* SemÃ¡nticos */
   --danger: #b8351f;
   --danger-deep: #8a2413;
   --danger-text: #a02c19;
@@ -146,7 +146,7 @@
   --text-inverse: #fff;
   --win-ink: #2a3127;
 
-  /* Líneas */
+  /* LÃ­neas */
   --line: #cfc6a8;
   --line2: #b8ac8c;
 

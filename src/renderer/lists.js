@@ -1,4 +1,4 @@
-// ─── Lists ────────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Lists â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function initLists(server) {
   const serverDir = serverDirOf(server)
   document.getElementById('wl-add').onclick = () => addToList('whitelist', serverDir)
@@ -92,14 +92,14 @@ function renderList(id, list, type, showReason = false) {
           'data-list-type': type,
           'data-name': String(name),
           'data-uuid': entry.uuid || '',
-          text: '✕'
+          text: 'âœ•'
         })
       )
     })
   )
 }
 
-// Vía única de escritura (#8): si el servidor está en marcha manda el comando
+// VÃ­a Ãºnica de escritura (#8): si el servidor estÃ¡ en marcha manda el comando
 // (vanilla resuelve UUID y persiste); si no, se escribe solo el archivo (el
 // main completa el UUID offline). Nunca ambas a la vez.
 async function listWrite(type, serverDir, list, cmd) {
@@ -132,7 +132,7 @@ async function addToList(type, serverDir) {
         document.getElementById(inputId).value = ''
         return
       }
-      list.push({ uuid: '', name: val, reason, created: new Date().toISOString(), source: 'Minecraft Manager', expires: 'forever' })
+      list.push({ uuid: '', name: val, reason, created: new Date().toISOString(), source: 'Local Server Manager', expires: 'forever' })
       const res = await listWrite('banlist', serverDir, list, `ban ${val} ${reason}`)
       if (res && res.ok === false) appendLog(T('log.error', { msg: res.error }), 'error')
       document.getElementById('bl-reason').value = ''
@@ -147,7 +147,7 @@ async function addToList(type, serverDir) {
   if (server) loadListsTab(server)
 }
 
-// Identidad por nombre/uuid, nunca por índice de render (#9)
+// Identidad por nombre/uuid, nunca por Ã­ndice de render (#9)
 async function removeFromList(type, name, uuid) {
   const serverDir = state.currentServerDir
   if (!serverDir || !name) return

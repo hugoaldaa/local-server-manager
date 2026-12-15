@@ -1,4 +1,4 @@
-# Contributing to Minecraft Local Server Manager
+# Contributing to Local Server Manager
 
 Thanks for taking the time to contribute. This is an Electron app written in
 vanilla JavaScript (no framework, no bundler), so most contributions are bug
@@ -6,15 +6,15 @@ fixes, small features and documentation.
 
 ## Reporting issues
 
-Open an issue on the [issue tracker](https://github.com/hugoaldaa/minecraft-local-server-app/issues)
+Open an issue on the [issue tracker](https://github.com/hugoaldaa/local-server-manager/issues)
 and include:
 
-- App version (shown under **Ajustes** → Información, or in the release tag you use).
+- App version (shown under **Ajustes** â†’ InformaciÃ³n, or in the release tag you use).
 - OS and version (Windows 10/11, distro and kernel on Linux) and Java version.
 - Steps to reproduce, expected behaviour and actual behaviour.
 - Any error text. Crash reports are listed in the app under **Ajustes**
   (Settings) and stored in the `app.db` SQLite database inside the app data
-  folder — paste the relevant message or stack trace.
+  folder â€” paste the relevant message or stack trace.
 
 Search the existing issues first, and use the latest release if you can.
 
@@ -23,8 +23,8 @@ Search the existing issues first, and use the latest release if you can.
 You need Node.js 20 or newer and npm.
 
 ```bash
-git clone https://github.com/hugoaldaa/minecraft-local-server-app.git
-cd minecraft-local-server-app
+git clone https://github.com/hugoaldaa/local-server-manager.git
+cd local-server-manager
 npm install
 npm start        # run the app
 npm run dev      # run with the --dev flag
@@ -49,12 +49,12 @@ and pull request, so a PR with lint errors cannot be merged.
 
 To check packaging changes, `npm run build` produces the Windows installer
 locally; the Linux targets need Linux tooling and are built by CI. Releases
-are cut with `npm run release` — see [RELEASE_GUIDE.md](RELEASE_GUIDE.md).
+are cut with `npm run release` â€” see [RELEASE_GUIDE.md](RELEASE_GUIDE.md).
 
 ## User documentation
 
 The user guide is published at
-<https://minecraft-local-server-app.vercel.app/docs/>. Its source of truth is
+<https://local-server-manager.vercel.app/docs/>. Its source of truth is
 `docs/guide/` (English) and `docs/guide/es/` (Spanish):
 
 ```bash
@@ -113,7 +113,7 @@ The GitHub wiki is deprecated: it only contains a link to the new guide.
 - One line, short and imperative: `fix console log growing without limit`,
   `add scheduled backups`.
 - Describe the change, not the file: reviewers read the log without the diff.
-- Do not commit build output (`dist/`, `build/`) or `node_modules/` — they are
+- Do not commit build output (`dist/`, `build/`) or `node_modules/` â€” they are
   gitignored. `package-lock.json` should only change when you actually add or
   update a dependency.
 - Do not bump the version or create tags by hand. Versioning, changelog
