@@ -44,7 +44,7 @@
     "wiki:publish": "node scripts/publish-wiki.mjs"
   },
   "build": {
-    "appId": "com.minecraftmanager.app",
+    "appId": "com.localservermanager.app",
     "productName": "Local Server Manager",
     "artifactName": "Local-Server-Manager.${ext}",
     "publish": {
@@ -76,7 +76,7 @@
     },
     "appx": {
       "applicationId": "LocalServerManager",
-      "identityName": "hugoaldaa.MinecraftLocalServerManager",
+      "identityName": "hugoaldaa.LocalServerManager",
       "publisher": "CN=CA5C804E-7890-44AE-843D-9BDDCA65DEFD",
       "publisherDisplayName": "hugoaldaa",
       "displayName": "Local Server Manager",
