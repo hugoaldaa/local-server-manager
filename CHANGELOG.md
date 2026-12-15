@@ -4,6 +4,32 @@ Historial de versiones de **Local Server Manager**, reconstruido a partir
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.7.5 - Rename app to Local Server Manager and update repository references (2026-12-15)
+
+### Añadido
+
+- Compatibilidad al importar backups: se acepta también el formato anterior (minecraft-local-server-app) además del nuevo (local-server-manager).
+- Compatibilidad de ruta de datos: si la carpeta nueva de datos de usuario no existe pero sí la anterior (minecraft-local-server-app), la app usa la anterior para conservar los datos existentes.
+
+### Corregido
+
+- Corregido un problema de codificación (BOM/mojibake) introducido al reescribir archivos, que provocaba un fallo en la prueba de scripts en línea de la web.
+
+### Cambios
+
+- Renombrada la aplicación a Local Server Manager en el nombre visible y metadatos de empaquetado: productName, artifactName, nombre de acceso directo NSIS, appx.applicationId y appx.displayName (package.json), además de títulos/textos en ventana, UI, HTML, correos, notificaciones, README/docs/web y scripts.
+- Actualizadas las referencias del repositorio al nuevo nombre hugoaldaa/local-server-manager (URLs de GitHub, clonación, issues/releases/wiki y dominio de docs local-server-manager.vercel.app) en código, documentación, web y scripts.
+- Actualizados el nombre interno del paquete, el User-Agent HTTP y el nombre por defecto del archivo de exportación a local-server-manager.
+- Actualizado el remoto origin de git a https://github.com/hugoaldaa/local-server-manager.git.
+- Se mantiene build.appx.identityName (hugoaldaa.MinecraftLocalServerManager) sin cambios para conservar la identidad del paquete en Microsoft Store.
+
+### Otros
+
+- Verificación: node --test test/db.test.js test/website.test.js test/checksums.test.js → 15 pruebas OK.
+- Las referencias restantes a minecraft-local-server-app son intencionales: compatibilidad de formato/ruta legacy en main/db.js y menciones históricas en CHANGELOG.md.
+- No se pudo renombrar la carpeta local (D:\GITHUB\minecraft-local-server-app → local-server-manager) porque está en uso por la sesión actual. Para aplicarlo, cierra la sesión y ejecuta en PowerShell (desde D:\GITHUB): Rename-Item -Path '.\minecraft-local-server-app' -NewName 'local-server-manager' (el remoto git ya quedó apuntando al repo nuevo).
+- Para Microsoft Store (mismo envío de app): reserva/establece “Local Server Manager” como Product name en todos los idiomas listados, genera un paquete nuevo con estos cambios y crea un nuevo envío de certificación (no hace falta eliminar la app ni cambiar identityName).
+
 ## v2.7.4 - Harden Java path validation and backup import handling (2026-12-14)
 
 ### AÃ±adido
