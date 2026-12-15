@@ -4,6 +4,27 @@ Historial de versiones de **Local Server Manager**, reconstruido a partir
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.7.6 - Migrate legacy app data to the new data folder on update (2026-12-15)
+
+### Añadido
+
+- Migración automática al arrancar desde la carpeta de datos antigua (minecraft-local-server-app) a la nueva (local-server-manager): copia app.db, app.db-wal y app.db-shm cuando la BD nueva no existe o está vacía/tiene menos datos que la antigua.
+- Soporte de migración también cuando solo existen los JSON legacy antiguos y la BD nueva está vacía: se copian los JSON a la carpeta nueva para que la importación existente los procese.
+- Resguardo de seguridad: si hay que sobrescribir archivos en la carpeta nueva, los existentes se renombran como *.before-migration antes de copiar (no se borra nada).
+
+### Corregido
+
+- Corregida la pérdida aparente de servidores/ajustes tras la actualización con el nombre nuevo: los datos de la carpeta antigua se trasladan automáticamente a la nueva en el siguiente arranque (incluido el caso en que la versión renombrada ya había creado una BD nueva vacía).
+
+### Cambios
+
+- dataPath() ahora ejecuta la migración legacy→nueva y usa siempre la carpeta de datos nueva (userData actual), en lugar de quedarse trabajando en la carpeta antigua.
+- La migración copia datos (no los elimina) desde la carpeta antigua, para no perder información.
+
+### Otros
+
+- Verificación: node --test test/db.test.js → 8 pruebas OK.
+
 ## v2.7.5 - Rename app to Local Server Manager and update repository references (2026-12-15)
 
 ### Añadido
