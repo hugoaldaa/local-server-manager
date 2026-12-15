@@ -27,17 +27,117 @@ function dataPath() {
     if (electron && electron.app && electron.app.getPath) {
       const next = electron.app.getPath('userData')
       const legacy = path.join(path.dirname(next), legacyAppName)
-      // Compatibilidad: conserva los datos existentes si aún viven en la carpeta anterior.
-      if (!fs.existsSync(next) && fs.existsSync(legacy)) {
-        dataDir = legacy
-        return dataDir
-      }
+      // Migra datos desde la carpeta anterior a la nueva (copia, sin borrar el origen).
+      try {
+        migrateLegacyDataDir(next, legacy)
+      } catch (_) {}
       dataDir = next
       return dataDir
     }
   } catch (_) {}
   dataDir = path.join(os.tmpdir(), appName + '-db-test')
   return dataDir
+}
+
+function safeDbScore(dbFile) {
+  try {
+    const d = new Database(dbFile, { readonly: true, fileMustExist: true })
+    try {
+      const count = table => {
+        try {
+          return d.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n
+        } catch (_) {
+          return 0
+        }
+      }
+      return (
+        count('servers') * 1000 +
+        count('settings') +
+        count('samples') +
+        count('player_events') +
+        count('player_totals') +
+        count('server_runs') +
+        count('analytics_events') +
+        count('crashes')
+      )
+    } finally {
+      d.close()
+    }
+  } catch (_) {
+    return 0
+  }
+}
+
+function resolveDataDir(next, legacy) {
+  const nextDb = path.join(next, 'app.db')
+  const legacyDb = path.join(legacy, 'app.db')
+  const legacyHasJson = LEGACY_FILES.some(name => fs.existsSync(path.join(legacy, `${name}.json`)))
+  const hasLegacyData = fs.existsSync(legacyDb) || legacyHasJson
+  if (!hasLegacyData) return next
+  if (!fs.existsSync(nextDb)) return legacy
+
+  // Ambos existen (p. ej. la versión renombrada creó una BD vacía en la carpeta nueva).
+  // Elegimos la que contiene datos reales para no "perder" la información del usuario.
+  const nextScore = safeDbScore(nextDb)
+  const legacyScore = fs.existsSync(legacyDb) ? safeDbScore(legacyDb) : 0
+  if (legacyScore > nextScore) return legacy
+  // Legacy solo tiene JSONs (sin BD) y la BD nueva está vacía: conservar legacy para migrar.
+  if (legacyHasJson && !fs.existsSync(legacyDb) && nextScore === 0) return legacy
+  return next
+}
+
+function backupConflict(filePath) {
+  if (!fs.existsSync(filePath)) return
+  const backup = filePath + '.before-migration'
+  try {
+    if (fs.existsSync(backup)) fs.unlinkSync(backup)
+  } catch (_) {}
+  fs.renameSync(filePath, backup)
+}
+
+function migrateLegacyDataDir(next, legacy) {
+  const nextDb = path.join(next, 'app.db')
+  const legacyDb = path.join(legacy, 'app.db')
+  const legacyHasJson = LEGACY_FILES.some(name => fs.existsSync(path.join(legacy, `${name}.json`)))
+  const hasLegacyData = fs.existsSync(legacyDb) || legacyHasJson
+  if (!hasLegacyData) return
+
+  fs.mkdirSync(next, { recursive: true })
+
+  const nextScore = fs.existsSync(nextDb) ? safeDbScore(nextDb) : 0
+  const legacyScore = fs.existsSync(legacyDb) ? safeDbScore(legacyDb) : 0
+
+  // Migra la BD legacy cuando la nueva no existe o está vacía/tiene menos datos.
+  const shouldMigrateDb = fs.existsSync(legacyDb) && (legacyScore > nextScore || !fs.existsSync(nextDb))
+  // Si solo hay JSONs legacy y la BD nueva está vacía, copia los JSONs para que initDb() los importe.
+  const shouldMigrateJson = legacyHasJson && (!fs.existsSync(nextDb) || nextScore === 0)
+
+  if (!shouldMigrateDb && !shouldMigrateJson) return
+
+  if (shouldMigrateDb) {
+    for (const suffix of ['', '-wal', '-shm']) {
+      const src = legacyDb + suffix
+      const dest = nextDb + suffix
+      if (fs.existsSync(dest)) backupConflict(dest)
+      if (fs.existsSync(src)) {
+        fs.copyFileSync(src, dest)
+      } else {
+        try {
+          if (fs.existsSync(dest)) fs.unlinkSync(dest)
+        } catch (_) {}
+      }
+    }
+  }
+
+  if (shouldMigrateJson) {
+    for (const name of LEGACY_FILES) {
+      const src = path.join(legacy, `${name}.json`)
+      const dest = path.join(next, `${name}.json`)
+      if (fs.existsSync(src) && !fs.existsSync(dest)) {
+        fs.copyFileSync(src, dest)
+      }
+    }
+  }
 }
 
 function dbPath() {
