@@ -12,6 +12,7 @@ const MESSAGES = {
     'common.exportJson': 'JSON',
     'common.loading': 'Cargando...',
     'common.playerName': 'Nombre del jugador',
+    'common.downloading': 'Descargando {file}',
     'common.saveSettingsFailed': 'No se pudo guardar la configuración',
 
     'lang.spanish': 'Español',
@@ -43,9 +44,20 @@ const MESSAGES = {
     'servers.add': 'Añadir servidor',
     'servers.empty': 'No tienes servidores aún.',
     'servers.emptyHint': 'Pulsa "+ Añadir servidor" para empezar.',
+    'servers.viewCards': 'Tarjetas',
+    'servers.viewList': 'Lista',
+    'servers.searchPlaceholder': 'Buscar servidores…',
+    'servers.emptySearch': 'No se encontraron servidores.',
+    'servers.emptySearchHint': 'Prueba con otro término o limpia el buscador.',
+    'servers.pingLabel': 'Ping: {ms} ms',
+    'servers.pingChecking': 'Comprobando…',
+
     'servers.createError': 'No se pudo crear el servidor',
     'servers.externalNote':
       '{count} servidor(es) iniciado(s) fuera de la app: su consola no está conectada. Detenlos desde la terminal o reinícialos aquí.',
+    'servers.addressLabel': 'Dirección',
+    'servers.ipLabel': 'IP',
+    'servers.portLabel': 'Puerto',
 
     'status.online': 'En línea',
     'status.stopped': 'Detenido',
@@ -54,6 +66,10 @@ const MESSAGES = {
     'status.stopAction': 'Detener',
     'status.external': 'Externo',
     'status.externalHint': 'Iniciado fuera de la app (PID {pid}): la consola no está conectada. Reinícialo desde aquí para gestionarlo.',
+    'toast.serverStarted': 'Servidor iniciado',
+    'toast.serverStopped': 'Servidor detenido',
+    'toast.backupDone': 'Backup creado',
+    'toast.backupError': 'Error al crear backup',
 
     'tab.console': 'Consola',
     'tab.players': 'Jugadores',
@@ -339,6 +355,16 @@ const MESSAGES = {
     'settings.retentionSamplesHint': 'Historial de CPU/RAM que se conserva por servidor (días).',
     'settings.retentionEvents': 'Eventos con retención (días)',
     'settings.retentionEventsHint': 'Eventos de jugadores y totales por jugador (días).',
+    // Atajos de teclado
+    'settings.keyboardShortcuts': 'Atajos de teclado',
+    'settings.keyboardShortcutsHint': 'Activa los atajos de teclado globales de la aplicación',
+    'settings.shortcutNewServer': 'Nuevo servidor (Ctrl+N)',
+    'settings.shortcutStartStop': 'Iniciar/detener servidor (Espacio)',
+    'settings.shortcutSettings': 'Ajustes (Ctrl+S)',
+    'settings.shortcutQuit': 'Salir (Ctrl+Q)',
+    // Vista
+    'settings.compactView': 'Vista compacta',
+    'settings.compactViewHint': 'Reduce el espaciado y tamaño de fuente para ver más servidores a la vez',
     // Privacidad y datos
     'settings.analyticsHint': 'Sin nombres, IPs ni datos de tu servidor. Puedes desactivarlo cuando quieras.',
     'settings.clearAnalytics': 'Borrar eventos de uso',
@@ -474,6 +500,7 @@ const MESSAGES = {
     'common.exportJson': 'JSON',
     'common.loading': 'Loading...',
     'common.playerName': 'Player name',
+    'common.downloading': 'Downloading {file}',
     'common.saveSettingsFailed': 'Could not save the settings',
 
     'lang.spanish': 'Español',
@@ -508,6 +535,16 @@ const MESSAGES = {
     'servers.createError': 'Could not create the server',
     'servers.externalNote':
       '{count} server(s) started outside the app: their console is not connected. Stop them from the terminal or restart them here.',
+    'servers.addressLabel': 'Address',
+    'servers.ipLabel': 'IP',
+    'servers.portLabel': 'Port',
+    'servers.viewCards': 'Cards',
+    'servers.viewList': 'List',
+    'servers.searchPlaceholder': 'Search servers…',
+    'servers.emptySearch': 'No servers found.',
+    'servers.emptySearchHint': 'Try another term or clear the search.',
+    'servers.pingLabel': 'Ping: {ms} ms',
+    'servers.pingChecking': 'Checking…',
 
     'status.online': 'Online',
     'status.stopped': 'Stopped',
@@ -516,6 +553,10 @@ const MESSAGES = {
     'status.stopAction': 'Stop',
     'status.external': 'External',
     'status.externalHint': 'Started outside the app (PID {pid}): the console is not connected. Restart it from here to manage it.',
+    'toast.serverStarted': 'Server started',
+    'toast.serverStopped': 'Server stopped',
+    'toast.backupDone': 'Backup created',
+    'toast.backupError': 'Backup error',
 
     'tab.console': 'Console',
     'tab.players': 'Players',
@@ -801,6 +842,16 @@ const MESSAGES = {
     'settings.retentionSamplesHint': 'CPU/RAM history kept per server (days).',
     'settings.retentionEvents': 'Events retention (days)',
     'settings.retentionEventsHint': 'Player events and totals kept per player (days).',
+    // Keyboard shortcuts
+    'settings.keyboardShortcuts': 'Keyboard shortcuts',
+    'settings.keyboardShortcutsHint': 'Enable global keyboard shortcuts for the app',
+    'settings.shortcutNewServer': 'New server (Ctrl+N)',
+    'settings.shortcutStartStop': 'Start/stop server (Space)',
+    'settings.shortcutSettings': 'Settings (Ctrl+S)',
+    'settings.shortcutQuit': 'Quit (Ctrl+Q)',
+    // View
+    'settings.compactView': 'Compact view',
+    'settings.compactViewHint': 'Reduces spacing and font size to see more servers at once',
     // Privacy & data
     'settings.analyticsHint': 'No names, IPs or server data. You can turn it off at any time.',
     'settings.clearAnalytics': 'Clear usage events',

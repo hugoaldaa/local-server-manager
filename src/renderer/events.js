@@ -44,6 +44,24 @@ function initEvents() {
   })
 
   window.api.onAppNotification(({ title, body, type }) => showToast(title, body, type))
+
+  // Barra de progreso global para descargas de servidores
+  window.api.onDownloadProgress(progress => {
+    const bar = document.getElementById('global-progress-bar')
+    const label = document.getElementById('global-progress-label')
+    const container = document.getElementById('global-progress')
+    if (!bar || !label || !container) return
+    if (progress.phase === 'done' || progress.phase === 'error') {
+      container.classList.remove('visible')
+      bar.style.width = '0%'
+      label.textContent = ''
+      return
+    }
+    container.classList.add('visible')
+    const pct = progress.total ? Math.round((progress.received / progress.total) * 100) : 0
+    bar.style.width = `${pct}%`
+    label.textContent = `${T('common.downloading', { file: progress.provider || '' })} ${pct}%`
+  })
 }
 
 // Notificación visual dentro de la app (además del aviso nativo del SO).

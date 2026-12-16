@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderColorOptions('ms-color-options', null)
   initUpdates()
   initSettings()
+  setupKeyboardShortcuts()
 
   // First run: check analytics consent
   const consent = await run(T('run.consent'), () => window.api.getAnalyticsConsent(), undefined)

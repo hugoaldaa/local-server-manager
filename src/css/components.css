@@ -1,4 +1,4 @@
-/* ═══ AUTH ════════════════════════════════════════════════════════════ */
+/* ═══ AUTH ══════════════════════════════════════════════════════════════════════════ */
 .auth-bg {
   flex: 1;
   display: flex;
@@ -132,7 +132,7 @@
   border-color: var(--accent);
 }
 
-/* ═══ Buscador de servidores ═════════════════════════════════════════════ */
+/* ═══ Buscador de servidores ═══════════════════════════════════════════════════════════════ */
 .server-search {
   position: relative;
   min-width: 220px;
@@ -153,10 +153,6 @@
     box-shadow 0.12s;
 }
 
-.server-search input:hover {
-  border-color: var(--line2);
-}
-
 .server-search input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
@@ -171,11 +167,9 @@
   font-size: 13px;
   color: var(--text3);
   pointer-events: none;
-  transition: color 0.12s;
 }
 
-.server-search input:focus::before,
-.server-search input:hover::before {
+.server-search input:focus::before {
   color: var(--accent);
 }
 
@@ -184,37 +178,49 @@
   color: var(--danger-text);
 }
 
-/* ═══ Skeleton loading ══════════════════════════════════════════════════ */
+/* ═══ Skeleton loading ════════════════════════════════════════════════════════════════════════ */
 .skeleton {
-  background: linear-gradient(90deg, var(--bg1) 25%, var(--bg2) 50%, var(--bg1) 75%);
-  background-size: 200% 100%;
-  animation: skeleton-pulse 1.4s ease-in-out infinite;
+  background: var(--bg1);
   border-radius: var(--radius);
 }
 
 .skeleton-text {
   height: 14px;
   border-radius: 2px;
+  background: var(--bg2);
 }
 
-.skeleton-text.short { width: 40%; }
-.skeleton-text.medium { width: 70%; }
+.skeleton-text.name { width: 60%; }
+.skeleton-text.addr { width: 45%; }
 .skeleton-text.long { width: 100%; }
 
 .skeleton-card {
-  height: 150px;
+  height: 110px;
   border: 2px solid var(--line);
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px;
+  gap: 10px;
+  padding: 16px;
   box-shadow: var(--shadow);
+  background: var(--bg2);
+  cursor: pointer;
 }
 
 .skeleton-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.skeleton-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.skeleton-status {
+  display: flex;
   align-items: center;
   gap: 6px;
 }
@@ -226,6 +232,13 @@
   background: var(--bg3);
 }
 
+.skeleton-status-text {
+  height: 10px;
+  width: 40px;
+  border-radius: 2px;
+  background: var(--bg3);
+}
+
 .skeleton-row {
   height: 11px;
   border-radius: 2px;
@@ -233,11 +246,12 @@
 }
 
 @keyframes skeleton-pulse {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
 }
 
-/* ═══ Tooltips ════════════════════════════════════════════════════════ */
+/* ═══ Tooltips ═══════════════════════════════════════════════════════════════════════════════ */
 [data-tooltip] {
   position: relative;
   cursor: default;
@@ -269,51 +283,7 @@
   transform: translateX(-50%) translateY(-2px);
 }
 
-/* ═══ Botón copiar al portapapeles ═════════════════════════════════════ */
-.btn-copy {
-  font-family: var(--pixel);
-  font-size: 10px;
-  line-height: 1;
-  padding: 6px 10px;
-  background: var(--bg3);
-  border: 2px solid var(--line2);
-  border-radius: var(--radius);
-  color: var(--text2);
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background 0.12s,
-    border-color 0.12s,
-    color 0.12s,
-    transform 0.1s;
-}
-
-.btn-copy:hover {
-  background: var(--bg2);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.btn-copy:active {
-  transform: scale(0.95);
-}
-
-.btn-copy.copied {
-  background: var(--accent2);
-  border-color: var(--accent3);
-  color: var(--accent-ink);
-}
-
-/* Tooltip más claro en el botón copiar */
-.btn-copy[data-tooltip]::after {
-  background: var(--bg0);
-  border-color: var(--line);
-  color: var(--text);
-}
-  transform: scale(0.95);
-}
-
-/* ═══ Indicador de ping ══════════════════════════════════════════════ */
+/* ═══ Indicador de ping ════════════════════════════════════════════════════════════════════════════ */
 .ping-badge {
   display: inline-flex;
   align-items: center;
@@ -330,5 +300,336 @@
 .ping-badge.med { color: var(--warn); border-color: var(--warn); }
 .ping-badge.bad { color: var(--danger-text); border-color: var(--danger-text); }
 
-/* Toasts de notificaciones (Fase 2.3) */
+/* ═══ Barra de progreso global (descargas/backups en cola) ═══════════════════════════════════════════════════════ */
+.global-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--bg1);
+  border-top: 1px solid var(--line);
+  display: none;
+  z-index: 10000;
+}
+
+.global-progress.visible {
+  display: block;
+}
+
+.global-progress-bar {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.global-progress-label {
+  position: absolute;
+  top: -20px;
+  left: 8px;
+  font-size: 11px;
+  font-family: var(--pixel);
+  color: var(--text2);
+  white-space: nowrap;
+}
+
+/* ═══ Vista lista de servidores (alternativa a tarjetas) ═════════════════════════════════════════════════════════════════ */
+.servers-grid.list-view {
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.server-list-item {
+  background: var(--bg2);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.server-list-item:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.server-list-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--card-color, var(--accent));
+}
+
+.server-list-item-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.server-list-item-name {
+  font-family: var(--pixel);
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.server-list-item-address {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.server-list-item-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text2);
+}
+
+.server-list-item-ping {
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.server-list-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ═══ Modo compacto ════════════════════════════════════════════════════════════════════════════════════════════════════ */
+body.compact-view .servers-grid {
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+body.compact-view .server-card {
+  padding: 14px;
+  gap: 10px;
+}
+
+body.compact-view .server-card-name {
+  font-size: 11px;
+}
+
+body.compact-view .server-card-jar {
+  font-size: 10px;
+}
+
+body.compact-view .panel-header {
+  padding: 12px 16px 10px;
+}
+
+body.compact-view .settings-form {
+  padding: 14px;
+  gap: 14px;
+}
+
+body.compact-view .set-nav-item {
+  padding: 8px 10px;
+  font-size: 10px;
+}
+
+body.compact-view .btn-primary,
+body.compact-view .btn-secondary,
+body.compact-view .btn-start,
+body.compact-view .btn-stop {
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
+/* ═══ Toasts de notificaciones ══════════════════════════════════════════════════════════════════════════════════════════════ */
 .toast-container {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  min-width: 240px;
+  max-width: 360px;
+  padding: 10px 14px;
+  border: 1px solid var(--border, #444);
+  border-left: 4px solid var(--accent, #6cb43f);
+  border-radius: var(--radius);
+  background: var(--panel, var(--bg2));
+  color: var(--text, #eee);
+  box-shadow: var(--shadow-lg);
+  animation: toast-in 160ms ease-out;
+}
+
+.toast-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.toast-body {
+  margin-top: 3px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.toast-success { border-left-color: var(--accent2); }
+.toast-success .toast-title { color: var(--accent2); }
+.toast-error { border-left-color: var(--danger-text); }
+.toast-error .toast-title { color: var(--danger-text); }
+.toast-warn { border-left-color: var(--warn); }
+.toast-warn .toast-title { color: var(--warn); }
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-fade-out {
+  animation: toast-out 200ms ease-in forwards;
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* ═══ View toggle buttons (tarjetas/lista) ══════════════════════════════════════════════════════════════════════════════════════ */
+.view-toggle {
+  display: inline-flex;
+  gap: 2px;
+  border: 2px solid var(--line2);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-left: 10px;
+}
+
+.view-btn {
+  font-family: var(--pixel);
+  font-size: 11px;
+  line-height: 1;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  color: var(--text2);
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    color 0.12s;
+}
+
+.view-btn:hover {
+  color: var(--text);
+  background: var(--bg3);
+}
+
+.view-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Dirección IP en tarjetas de servidor */
+.server-card-address {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 10px;
+  font-family: var(--mono);
+}
+
+.addr-label {
+  color: var(--text3);
+}
+
+.addr-value {
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 130px;
+}
+
+/* Dirección en servidor detalle */
+.server-address-display {
+  font-family: var(--pixel);
+  font-size: 11px;
+  color: var(--text3);
+  margin-left: 16px;
+}
+
+/* Compacto: consola y detalle */
+body.compact-view .console {
+  font-size: 11px;
+  padding: 8px 10px;
+}
+
+body.compact-view .cmd-bar input {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+body.compact-view .server-bar {
+  padding: 8px 12px;
+}
+
+body.compact-view .nav {
+  height: 40px;
+}
+
+body.compact-view .nav-item {
+  padding: 0 10px;
+  font-size: 10px;
+}
+
+body.compact-view .stats-card {
+  padding: 10px;
+  flex: 1 1 140px;
+}
+
+body.compact-view .stats-value {
+  font-size: 18px;
+}
+
+body.compact-view .empty-state {
+  padding: 40px 0;
+  font-size: 12px;
+}
+

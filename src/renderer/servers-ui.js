@@ -1,9 +1,29 @@
 // ─── Server list ──────────────────────────────────────────────────────────────
+let serverSearchTimer = null
+let serverView = 'cards' // 'cards' | 'list'
+
 async function refreshServersGrid() {
+  const skeleton = document.getElementById('servers-skeleton')
+  const grid = document.getElementById('servers-grid')
+  const searchInput = document.getElementById('server-search')
+
+  // Mostrar esqueleto mientras cargamos
+  skeleton.classList.remove('hidden')
+  grid.classList.add('hidden')
+
   const servers = await run(T('run.loadServers'), () => window.api.listServers(), [])
   const statusAll = (await run(T('run.serversStatus'), () => window.api.getStatusAll(), {})) || {}
   state.servers = servers
-  const grid = document.getElementById('servers-grid')
+
+  skeleton.classList.add('hidden')
+  grid.classList.remove('hidden')
+
+  // Cargar preferencia de vista guardada
+  try {
+    const saved = await run(T('run.settings'), () => window.api.getPref('serverView'), null)
+    if (saved === 'cards' || saved === 'list') serverView = saved
+  } catch (_) {}
+
   const active = Object.keys(statusAll).length
   const externalCount = Object.values(statusAll).filter(s => s && s.external).length
   const banner = document.getElementById('servers-banner')
@@ -12,27 +32,103 @@ async function refreshServersGrid() {
   document.getElementById('servers-title').textContent = T('servers.title')
   document.getElementById('servers-sub').textContent = T('servers.sub', { count: state.servers.length, active })
 
-  if (!state.servers.length) {
+  // Configurar buscador (una sola vez)
+  if (searchInput && !searchInput.dataset.searchInit) {
+    searchInput.dataset.searchInit = '1'
+    searchInput.addEventListener('input', e => {
+      clearTimeout(serverSearchTimer)
+      serverSearchTimer = setTimeout(() => renderServers(statusAll), 150)
+    })
+    searchInput.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        searchInput.value = ''
+        renderServers(statusAll)
+      }
+    })
+  }
+
+  // Configurar toggle de vista (una sola vez)
+  setupViewToggle()
+
+  renderServers(statusAll)
+}
+
+function setupViewToggle() {
+  const buttons = document.querySelectorAll('.view-btn')
+  buttons.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === serverView)
+    btn.onclick = () => {
+      if (btn.dataset.view === serverView) return
+      serverView = btn.dataset.view
+      buttons.forEach(b => b.classList.toggle('active', b.dataset.view === serverView))
+      try {
+        window.api.setPref('serverView', serverView)
+      } catch (_) {}
+      const statusAll = {}
+      Object.values(state.servers || []).forEach(s => { statusAll[s.id] = null })
+      renderServers(statusAll)
+    }
+  })
+  // Aplicar clase de vista al grid
+  const grid = document.getElementById('servers-grid')
+  if (grid) {
+    grid.classList.toggle('list-view', serverView === 'list')
+  }
+}
+
+function renderServers(statusAll) {
+  const grid = document.getElementById('servers-grid')
+  const searchInput = document.getElementById('server-search')
+  const query = (searchInput ? searchInput.value : '').toLowerCase().trim()
+
+  const servers = query
+    ? state.servers.filter(s => s.name.toLowerCase().includes(query))
+    : state.servers
+
+  // Aplicar clase de vista
+  grid.classList.toggle('list-view', serverView === 'list')
+
+  if (!servers.length) {
     fill(
       grid,
       h(
         'div',
         { class: 'server-empty' },
-        h('div', { class: 'big-icon', text: '🗂️' }),
-        h('p', { text: T('servers.empty') }),
-        h('p', { class: 'server-empty-sub', text: T('servers.emptyHint') })
+        h('div', { class: 'big-icon', text: query ? '🔍' : '🗂️' }),
+        h('p', { text: query ? T('servers.emptySearch') : T('servers.empty') }),
+        h('p', { class: 'server-empty-sub', text: query ? T('servers.emptySearchHint') : T('servers.emptyHint') })
       )
     )
     return
   }
+
+  if (serverView === 'list') {
+    renderServersList(servers, statusAll)
+  } else {
+    renderServersCards(servers, statusAll)
+  }
+}
+
+function renderServersCards(servers, statusAll) {
+  const grid = document.getElementById('servers-grid')
   fill(
     grid,
-    ...state.servers.map(s => {
+    ...servers.map(s => {
       const st = statusAll[s.id]
       const running = !!st
       const external = !!(st && st.external)
       const statusAttrs = { class: `server-card-status${external ? ' is-external' : ''}` }
       if (external) statusAttrs.title = T('status.externalHint', { pid: st.pid || '?' })
+
+      // Indicador de ping
+      let pingEl = null
+      if (running && !external && st && st.pingMs !== undefined) {
+        const pingClass = st.pingMs < 100 ? 'good' : st.pingMs < 300 ? 'med' : 'bad'
+        pingEl = h('span', { class: `ping-badge ${pingClass}`, title: T('servers.pingLabel', { ms: st.pingMs }) }, `${st.pingMs} ms`)
+      } else if (running && !external) {
+        pingEl = h('span', { class: 'ping-badge', title: T('servers.pingChecking') }, '…')
+      }
+
       return h(
         'div',
         { class: 'server-card', 'data-server-id': s.id, 'data-color': s.color || SERVER_COLORS[0] },
@@ -40,19 +136,85 @@ async function refreshServersGrid() {
           'div',
           { class: 'server-card-header' },
           h('div', { class: 'server-card-name', text: s.name }),
+          pingEl ? h('div', { class: 'server-card-ping' }, pingEl) : null,
           h(
             'div',
             statusAttrs,
             h('span', { class: `dot ${external ? 'external' : running ? 'on' : 'off'}` }),
             h('span', { text: external ? T('status.external') : running ? T('status.online') : T('status.stopped') })
           )
+        ),
+        // Dirección IP visible debajo del nombre (sin botón copiar)
+        h('div', { class: 'server-card-address' },
+          h('span', { class: 'addr-label', text: T('servers.addressLabel') }),
+          h('span', { class: 'addr-value', text: `${s.address || 'localhost'}:${s.port || 25565}` })
         )
       )
     })
   )
+
   grid.querySelectorAll('.server-card').forEach(card => {
     card.style.setProperty('--card-color', safeColor(card.dataset.color))
   })
+}
+
+function renderServersList(servers, statusAll) {
+  const grid = document.getElementById('servers-grid')
+  fill(
+    grid,
+    ...servers.map(s => {
+      const st = statusAll[s.id]
+      const running = !!st
+      const external = !!(st && st.external)
+
+      let pingEl = null
+      if (running && !external && st && st.pingMs !== undefined) {
+        const pingClass = st.pingMs < 100 ? 'good' : st.pingMs < 300 ? 'med' : 'bad'
+        pingEl = h('span', { class: `ping-badge ${pingClass}` }, `${st.pingMs} ms`)
+      } else if (running && !external) {
+        pingEl = h('span', { class: 'ping-badge' }, '…')
+      }
+
+      return h(
+        'div',
+        { class: 'server-list-item', 'data-server-id': s.id },
+        h(
+          'div',
+          { class: 'server-list-item-content' },
+          h('div', { class: 'server-list-item-name', text: s.name }),
+          h('div', { class: 'server-list-item-address', text: `${s.address || 'localhost'}:${s.port || 25565}` })
+        ),
+        h(
+          'div',
+          { class: 'server-list-item-status' },
+          h('span', { class: `dot ${external ? 'external' : running ? 'on' : 'off'}` }),
+          h('span', { class: 'server-list-item-ping', text: pingEl ? pingEl.textContent : external ? T('status.external') : running ? T('status.online') : T('status.stopped') })
+        )
+      )
+    })
+  )
+
+  grid.querySelectorAll('.server-list-item').forEach(card => {
+    card.style.setProperty('--card-color', safeColor(card.dataset.color))
+    card.onclick = () => openServer(card.dataset.serverId)
+  })
+}
+
+function showToast(title, body, type = 'info') {
+  const container = document.getElementById('toast-container')
+  if (!container) return
+  const toast = h('div', {
+    class: `toast toast-${type}`,
+    'data-type': type
+  },
+    h('div', { class: 'toast-title', text: title }),
+    h('div', { class: 'toast-body', text: body })
+  )
+  container.appendChild(toast)
+  setTimeout(() => {
+    toast.classList.add('toast-fade-out')
+    setTimeout(() => toast.remove(), 200)
+  }, 4000)
 }
 
 async function openServer(serverId) {
@@ -64,6 +226,12 @@ async function openServer(serverId) {
 
   document.getElementById('sbar-server-name').textContent = server.name
   document.getElementById('sbar-server-name').style.color = safeColor(server.color)
+
+  // Mostrar dirección IP y puerto en la barra de detalle
+  const addrEl = document.getElementById('sbar-server-address')
+  const portEl = document.getElementById('sbar-server-port')
+  if (addrEl) addrEl.textContent = T('servers.addressLabel')
+  if (portEl) portEl.textContent = `${server.address || 'localhost'}:${server.port || 25565}`
 
   const console_ = document.getElementById('console')
   console_.textContent = ''

@@ -71,11 +71,60 @@
           <p class="servers-sub" id="servers-sub" data-i18n="common.loading">Cargando...</p>
         </div>
         <div class="servers-header-right">
+          <div class="server-search" data-tooltip="Buscar servidores por nombre">
+            <input type="text" id="server-search" placeholder="Buscar servidores…" data-i18n-placeholder="servers.searchPlaceholder" autocomplete="off" />
+          </div>
+          <div class="view-toggle" role="group" aria-label="Vista de servidores" data-tooltip="Cambiar vista">
+            <button class="view-btn active" data-view="cards" data-i18n="servers.viewCards">🃏</button>
+            <button class="view-btn" data-view="list" data-i18n="servers.viewList">📋</button>
+          </div>
           <button class="btn-new-server" id="btn-new-server" data-i18n="servers.add">Añadir servidor</button>
         </div>
       </div>
       <div class="servers-banner hidden" id="servers-banner" role="alert"></div>
       <div class="servers-grid" id="servers-grid"></div>
+      <div id="servers-skeleton" class="hidden">
+        <div class="skeleton-card">
+          <div class="skeleton-header">
+            <div class="skeleton-name">
+              <div class="skeleton-text name"></div>
+            </div>
+            <div class="skeleton-status">
+              <div class="skeleton-dot"></div>
+              <div class="skeleton-status-text"></div>
+            </div>
+          </div>
+          <div class="skeleton-row addr"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-header">
+            <div class="skeleton-name">
+              <div class="skeleton-text name"></div>
+            </div>
+            <div class="skeleton-status">
+              <div class="skeleton-dot"></div>
+              <div class="skeleton-status-text"></div>
+            </div>
+          </div>
+          <div class="skeleton-row addr"></div>
+        </div>
+        <div class="skeleton-card">
+          <div class="skeleton-header">
+            <div class="skeleton-name">
+              <div class="skeleton-text name"></div>
+            </div>
+            <div class="skeleton-status">
+              <div class="skeleton-dot"></div>
+              <div class="skeleton-status-text"></div>
+            </div>
+          </div>
+          <div class="skeleton-row addr"></div>
+        </div>
+      </div>
+      <div class="global-progress" id="global-progress">
+        <div class="global-progress-label" id="global-progress-label"></div>
+        <div class="global-progress-bar" id="global-progress-bar"></div>
+      </div>
     </div>
 
     <!-- ══ SCREEN: SERVER DETAIL ════════════════════════════════════════════════ -->
@@ -88,6 +137,7 @@
             <span class="dot off" id="sbar-dot-status"></span>
             <span id="sbar-status-text" data-i18n="status.stopped">Detenido</span>
           </div>
+          <span class="server-address-display" id="sbar-server-address" data-i18n="servers.addressLabel">Dirección</span>:<span id="sbar-server-port"></span>
         </div>
         <div class="server-bar-right">
           <button class="btn-start" id="detail-btn-start" data-i18n="status.startAction">Iniciar</button>
@@ -830,6 +880,34 @@
                 </div>
                 <div class="set-row-control set-row-input">
                   <input type="number" id="set-retention-events" min="1" max="3650" step="1" />
+                </div>
+              </div>
+              <div class="set-row">
+                <div class="set-row-text">
+                  <span class="set-row-label" data-i18n="settings.keyboardShortcuts">Atajos de teclado</span>
+                  <p class="set-row-hint" data-i18n="settings.keyboardShortcutsHint">
+                    Activa los atajos globales de la aplicación (Ctrl+N, Espacio, Ctrl+S, Ctrl+Q).
+                  </p>
+                </div>
+                <div class="set-row-control">
+                  <label class="switch"
+                    ><input type="checkbox" id="set-keyboard-shortcuts" /><span class="switch-track"></span
+                    ><span class="switch-label" data-i18n="lists.active">Activa</span></label
+                  >
+                </div>
+              </div>
+              <div class="set-row">
+                <div class="set-row-text">
+                  <span class="set-row-label" data-i18n="settings.compactView">Vista compacta</span>
+                  <p class="set-row-hint" data-i18n="settings.compactViewHint">
+                    Reduce el espaciado y tamaño de fuente para ver más servidores a la vez.
+                  </p>
+                </div>
+                <div class="set-row-control">
+                  <label class="switch"
+                    ><input type="checkbox" id="set-compact-view" /><span class="switch-track"></span
+                    ><span class="switch-label" data-i18n="lists.active">Activa</span></label
+                  >
                 </div>
               </div>
             </div>

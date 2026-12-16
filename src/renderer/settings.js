@@ -156,6 +156,17 @@ function initSettings() {
     if (!Number.isInteger(n) || n < 1) return
     await saveSettingsPref('retentionEvents', n)
   })
+  // Atajos de teclado (solo se activan si el toggle está encendido)
+  document.getElementById('set-keyboard-shortcuts').onchange = async e => {
+    await saveSettingsPref('keyboardShortcuts', e.target.checked === true)
+    setupKeyboardShortcuts()
+  }
+  // Vista compacta
+  document.getElementById('set-compact-view').onchange = async e => {
+    const compact = e.target.checked === true
+    await saveSettingsPref('compactView', compact)
+    document.body.classList.toggle('compact-view', compact)
+  }
   // Raíl de secciones: muestra solo el panel elegido
   document.getElementById('set-nav').addEventListener('click', e => {
     const item = e.target.closest('.set-nav-item')
@@ -235,6 +246,8 @@ async function loadSettings() {
   const emailNotifyBackups = await run(T('run.settings'), () => window.api.getPref('emailNotifyBackups'), false)
   const retentionSamples = (await run(T('run.settings'), () => window.api.getPref('retentionSamples'), 30)) || 30
   const retentionEvents = (await run(T('run.settings'), () => window.api.getPref('retentionEvents'), 730)) || 730
+  const keyboardShortcuts = await run(T('run.settings'), () => window.api.getPref('keyboardShortcuts'), false)
+  const compactView = await run(T('run.settings'), () => window.api.getPref('compactView'), false)
   document.getElementById('set-server-dir').value = prefServerDir || ''
   document.getElementById('set-close-to-tray').checked = closeToTray === true
   document.getElementById('set-start-on-boot').checked = startOnBoot === true
@@ -258,6 +271,9 @@ async function loadSettings() {
   document.getElementById('set-email-notify-backups').checked = emailNotifyBackups === true
   document.getElementById('set-retention-samples').value = retentionSamples
   document.getElementById('set-retention-events').value = retentionEvents
+  document.getElementById('set-keyboard-shortcuts').checked = keyboardShortcuts === true
+  document.getElementById('set-compact-view').checked = compactView === true
+  if (compactView === true) document.body.classList.add('compact-view')
   selectUiScale(Math.round((typeof uiScale === 'number' && uiScale > 0 ? uiScale : 1) * 100))
   selectSegOpt('backup-keep-options', 'keepValue', String([0, 5, 10, 20, 50].includes(backupKeep) ? backupKeep : 0))
   selectSegOpt(
@@ -312,6 +328,7 @@ async function loadSettings() {
   }
 
   renderUpdateState()
+  setupKeyboardShortcuts()
 }
 
 function showScreen(name) {
@@ -325,4 +342,65 @@ function showScreen(name) {
   if (name === 'servers' || name === 'settings') state.currentServerId = null
   if (name === 'servers') refreshServersGrid()
   if (name === 'settings') loadSettings()
+}
+
+// ─── Atajos de teclado globales ───────────────────────────────────────────────
+// Solo se activan si el usuario los ha habilitado en Ajustes → Servidores.
+let keyboardShortcutsEnabled = false
+
+function setupKeyboardShortcuts() {
+  keyboardShortcutsEnabled = document.getElementById('set-keyboard-shortcuts')?.checked === true
+  if (!keyboardShortcutsEnabled) {
+    document.removeEventListener('keydown', handleKeyboardShortcut)
+    return
+  }
+  document.addEventListener('keydown', handleKeyboardShortcut)
+}
+
+function handleKeyboardShortcut(e) {
+  // No disparar atajos si el usuario está escribiendo en un input/select/textarea
+  const target = e.target
+  if (
+    target.tagName === 'INPUT' ||
+    target.tagName === 'SELECT' ||
+    target.tagName === 'TEXTAREA' ||
+    target.isContentEditable
+  ) return
+
+  const ctrl = e.ctrlKey || e.metaKey
+
+  // Ctrl+N: nuevo servidor
+  if (ctrl && e.key.toLowerCase() === 'n') {
+    e.preventDefault()
+    const btn = document.getElementById('btn-new-server')
+    if (btn) btn.click()
+    return
+  }
+
+  // Espacio: iniciar/detener servidor actual
+  if (e.key === ' ' && state.currentServerId) {
+    e.preventDefault()
+    if (state.isRunning) {
+      const btn = document.getElementById('detail-btn-stop')
+      if (btn) btn.click()
+    } else {
+      const btn = document.getElementById('detail-btn-start')
+      if (btn) btn.click()
+    }
+    return
+  }
+
+  // Ctrl+S: abrir Ajustes
+  if (ctrl && e.key.toLowerCase() === 's') {
+    e.preventDefault()
+    document.getElementById('btn-settings')?.click()
+    return
+  }
+
+  // Ctrl+Q: salir
+  if (ctrl && e.key.toLowerCase() === 'q') {
+    e.preventDefault()
+    window.api.close()
+    return
+  }
 }
