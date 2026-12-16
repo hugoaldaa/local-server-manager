@@ -4,6 +4,34 @@ Historial de versiones de **Local Server Manager**, reconstruido a partir
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.7.7 - Implement all remaining user-facing performance improvements (2026-12-16)
+
+### Añadido
+
+- Caché persistente de versiones de proveedores (Paper, Fabric, Forge, Vanilla) en SQLite con TTL de 24 h (main/downloader.js)
+- Worker thread dedicado para compresión ZIP de backups, sin bloquear el hilo principal de Electron (main/backup-worker.js, main/backups.js)
+- Virtualización de consola: solo 200 líneas renderizadas en el DOM en vez de 2000, historial completo conservado en memoria (src/renderer.js, src/renderer/servers-ui.js, src/renderer/console.js)
+- Lazy loading de 9 scripts de pestañas de detalle (consola, jugadores, estadísticas, listas, propiedades, backups, horas muertas, notificaciones, configuración), cargados solo al abrir un servidor (src/index.html, src/renderer/bootstrap.js, src/renderer/servers-ui.js)
+
+### Corregido
+
+- Nada.
+
+### Cambios
+
+- main/downloader.js: list*Versions() consulta SQLite antes que la API externa
+- main/backups.js: archiver eliminado del hilo principal, compresión delegada a Worker
+- src/index.html: 9 scripts de detalle eliminados de la carga inicial
+- src/renderer/bootstrap.js: función loadDetailScripts() para carga bajo demanda
+- src/renderer/servers-ui.js: openServer() llama a loadDetailScripts() antes de renderizar el detalle
+- src/renderer.js: nueva constante CONSOLE_DOM_LINES = 200
+- src/renderer/console.js: appendLog limita el DOM a 200 nodos
+
+### Otros
+
+- Verificado: node --check y ESLint pasan sin errores en todos los archivos modificados.
+- Pendiente: probar en build real con electron-builder para confirmar que worker_threads funciona en el empaquetado de Electron.
+
 ## v2.7.6 - Migrate legacy app data to the new data folder on update (2026-12-15)
 
 ### Añadido
