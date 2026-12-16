@@ -56,8 +56,6 @@ async function refreshServersGrid() {
 }
 
 async function openServer(serverId) {
-  // Cargar bajo demanda los scripts de las pestañas de detalle (solo la primera vez).
-  await window.loadDetailScripts()
   state.currentServerId = serverId
   const server = state.servers.find(s => s.id === serverId) || (await run(T('run.openServer'), () => window.api.getServer(serverId)))
   if (!server) return
