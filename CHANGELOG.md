@@ -4,6 +4,27 @@ Historial de versiones de **Local Server Manager**, reconstruido a partir
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.7.8 - Fix skeleton loader as real server card spoiler and remove search hover (2026-12-16)
+
+### Añadido
+
+- Esqueleto de carga con misma estructura que las tarjetas reales (nombre, estado, dirección IP)
+- Anchos de placeholder realistas en el esqueleto
+
+### Corregido
+
+- Esqueleto de carga que no se parecía a lo que se vería después.
+- Hover residual en la barra de búsqueda.
+
+### Cambios
+
+- src/css/components.css: esqueleto reescrito como spoiler de tarjeta de servidor; eliminado hover del buscador.
+- src/index.html: estructura HTML del esqueleto actualizada para coincidir con tarjetas reales.
+
+### Otros
+
+- Verificado: ESLint 0 errores, 119/119 tests pasando.
+
 ## v2.7.7 - Implement all remaining user-facing performance improvements (2026-12-16)
 
 ### Añadido
