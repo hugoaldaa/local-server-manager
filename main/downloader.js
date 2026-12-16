@@ -8,6 +8,7 @@ const { sendToRenderer, serverMapEvents } = require('./state')
 const { getAllServersMap, saveServerMap, settingsStore } = require('./stores')
 const { trackEvent } = require('./analytics')
 const { buildServerRecord, detectJavaVersion } = require('./servers')
+const { metaGet, metaSet } = require('./db')
 const { isPlainObject, isStr, isValidJavaPath, cleanText, isInsideDir, isIntInRange, splitArgs } = require('./validate')
 const {
   minJavaFor,
@@ -40,6 +41,33 @@ const ALL_ALLOWED_HOSTS = [...new Set(Object.values(ALLOWED_HOSTS).flat())]
 const MAX_JAR_BYTES = 300 * 1024 * 1024
 const MAX_INSTALLER_BYTES = 20 * 1024 * 1024
 
+// ─── Caché persistente de versiones de proveedores ────────────────────────────
+// Evita consultar las APIs externas en cada arranque si nada cambió.
+// Se guarda en la tabla `meta` de SQLite con un TTL de 24 h.
+const VERSIONS_TTL_MS = 24 * 60 * 60 * 1000
+
+function cacheKey(provider) {
+  return `versions_${provider}`
+}
+
+async function getCachedVersions(provider) {
+  try {
+    const raw = metaGet(cacheKey(provider))
+    if (!raw) return null
+    const data = typeof raw === 'string' ? JSON.parse(raw) : raw
+    if (!data || !data.ts || Date.now() - data.ts > VERSIONS_TTL_MS) return null
+    return data.versions
+  } catch (_) {
+    return null
+  }
+}
+
+async function setCachedVersions(provider, versions) {
+  try {
+    metaSet(cacheKey(provider), { ts: Date.now(), versions })
+  } catch (_) {}
+}
+
 function assertAllowedProvider(provider) {
   if (!['vanilla', 'paper', 'fabric', 'forge'].includes(provider)) throw new Error('Proveedor no v?lido')
   return provider
@@ -62,8 +90,11 @@ const activeDownloads = new Map()
 // ─── Proveedores ─────────────────────────────────────────────────────────────
 
 async function listVanillaVersions() {
+  const cached = await getCachedVersions('vanilla')
+  if (cached) return { latest: cached.latest || null, versions: cached.versions || [] }
   const json = await fetchJson(MOJANG_MANIFEST, undefined, { allowedHosts: ALLOWED_HOSTS.vanilla })
   const { latest, releases } = parseVersionManifest(json)
+  await setCachedVersions('vanilla', { latest, versions: releases })
   return { latest, versions: releases }
 }
 
@@ -80,8 +111,12 @@ async function getVanillaServerUrl(versionId) {
 }
 
 async function listPaperVersions() {
+  const cached = await getCachedVersions('paper')
+  if (cached) return { versions: cached || [] }
   const json = await fetchJson(PAPER_API, undefined, { allowedHosts: ALLOWED_HOSTS.paper })
-  return { versions: parsePaperProjects(json) }
+  const versions = parsePaperProjects(json)
+  await setCachedVersions('paper', versions)
+  return { versions }
 }
 
 async function getPaperBuild(versionId) {
@@ -92,8 +127,12 @@ async function getPaperBuild(versionId) {
 }
 
 async function listFabricVersions() {
+  const cached = await getCachedVersions('fabric')
+  if (cached) return { versions: cached || [] }
   const json = await fetchJson(FABRIC_GAME, undefined, { allowedHosts: ALLOWED_HOSTS.fabric })
-  return { versions: parseFabricGameVersions(json) }
+  const versions = parseFabricGameVersions(json)
+  await setCachedVersions('fabric', versions)
+  return { versions }
 }
 
 // El endpoint «server/jar» de Fabric genera al vuelo un lanzador ejecutable
@@ -114,8 +153,12 @@ async function getFabricServerUrl(versionId) {
 }
 
 async function listForgeVersions() {
+  const cached = await getCachedVersions('forge')
+  if (cached) return { versions: cached || [] }
   const json = await fetchJson(FORGE_PROMOS, undefined, { allowedHosts: ALLOWED_HOSTS.forge })
-  return { versions: parseForgePromotions(json) }
+  const versions = parseForgePromotions(json)
+  await setCachedVersions('forge', versions)
+  return { versions }
 }
 
 // Ejecuta un proceso hijo y resuelve con su código de salida. Drena stdout/stderr

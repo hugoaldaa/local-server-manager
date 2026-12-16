@@ -7,6 +7,36 @@ document.addEventListener('DOMContentLoaded', async () => {
   initUpdates()
   initSettings()
 
+  // ─── Carga bajo demanda de scripts de detalle ───────────────────────────────
+  // Los scripts de las pestañas de detalle (consola, jugadores, estadísticas,
+  // listas, propiedades, backups, horas muertas, notificaciones, configuración)
+  // se cargan solo cuando el usuario abre un servidor, no al arrancar la app.
+  const DETAIL_SCRIPTS = [
+    'renderer/console.js',
+    'renderer/players.js',
+    'renderer/stats.js',
+    'renderer/lists.js',
+    'renderer/properties.js',
+    'renderer/backups.js',
+    'renderer/deadhours.js',
+    'renderer/notificaciones.js',
+    'renderer/config.js'
+  ]
+  let detailScriptsLoaded = false
+  window.loadDetailScripts = async () => {
+    if (detailScriptsLoaded) return
+    for (const src of DETAIL_SCRIPTS) {
+      await new Promise((resolve, reject) => {
+        const s = document.createElement('script')
+        s.src = src
+        s.onload = resolve
+        s.onerror = reject
+        document.head.appendChild(s)
+      })
+    }
+    detailScriptsLoaded = true
+  }
+
   // First run: check analytics consent
   const consent = await run(T('run.consent'), () => window.api.getAnalyticsConsent(), undefined)
   if (consent === null) showScreen('consent')

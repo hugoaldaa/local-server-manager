@@ -28,6 +28,10 @@ const state = {
 }
 
 const MAX_LINES = 2000
+// Líneas visibles en el DOM de la consola (virtualización): el historial
+// completo se conserva en memoria (state.consoleLogs), pero solo se pintan
+// las últimas 200 para no saturar el árbol DOM.
+const CONSOLE_DOM_LINES = 200
 const SERVER_COLORS = ['#6cb43f', '#8fd14f', '#e5c454', '#e2685c', '#8fd1ff', '#3f7d24', '#cfc6a8', '#97a48f']
 const IMPORTANT_PROPS = [
   'server-port',

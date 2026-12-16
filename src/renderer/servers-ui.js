@@ -56,6 +56,8 @@ async function refreshServersGrid() {
 }
 
 async function openServer(serverId) {
+  // Cargar bajo demanda los scripts de las pestañas de detalle (solo la primera vez).
+  await window.loadDetailScripts()
   state.currentServerId = serverId
   const server = state.servers.find(s => s.id === serverId) || (await run(T('run.openServer'), () => window.api.getServer(serverId)))
   if (!server) return
@@ -68,7 +70,7 @@ async function openServer(serverId) {
   const console_ = document.getElementById('console')
   console_.textContent = ''
   state.consoleLines = 0
-  ;(state.consoleLogs[serverId] || []).slice(-MAX_LINES).forEach(l => appendLog(l.text, l.type))
+  ;(state.consoleLogs[serverId] || []).slice(-CONSOLE_DOM_LINES).forEach(l => appendLog(l.text, l.type))
 
   const status = await run(T('run.serverStatus'), () => window.api.getStatus(serverId), { running: false })
   const external = !!(status && status.external)

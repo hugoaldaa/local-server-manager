@@ -17,6 +17,7 @@ const { readProperties } = require('./properties')
 const { parseServerPort, isPortInUse } = require('./net')
 const { diagnoseText, recentCrashReport } = require('./diagnose')
 const { notify } = require('./notifications')
+const { metaGet, metaSet } = require('./db')
 
 const JOIN_RE = /(\w+) joined the game/
 const LEAVE_RE = /(\w+) left the game/
@@ -77,7 +78,14 @@ const javaVersionCache = new Map()
 
 function detectJavaVersion(javaPath) {
   return new Promise(resolve => {
+    // 1. Caché en memoria (más rápido)
     if (javaVersionCache.has(javaPath)) return resolve(javaVersionCache.get(javaPath))
+    // 2. Caché persistente en SQLite (sobrevive a reinicios de la app)
+    const cached = metaGet(`java_version_${javaPath}`)
+    if (cached && cached.major) {
+      javaVersionCache.set(javaPath, cached)
+      return resolve(cached)
+    }
     let out = ''
     let child
     try {
@@ -105,6 +113,10 @@ function detectJavaVersion(javaPath) {
       if (!Number.isFinite(major) || major <= 0) return resolve(null)
       const ver = { major, raw: (out.trim().split('\n')[0] || '').slice(0, 120) }
       javaVersionCache.set(javaPath, ver)
+      // 3. Persistir en SQLite para próximas sesiones
+      try {
+        metaSet(`java_version_${javaPath}`, ver)
+      } catch (_) {}
       resolve(ver)
     })
   })

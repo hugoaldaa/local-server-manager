@@ -1,7 +1,7 @@
 const { ipcMain } = require('electron')
 const path = require('path')
 const fs = require('fs')
-const archiver = require('archiver')
+const { Worker } = require('worker_threads')
 const AdmZip = require('adm-zip')
 const { getAllServersMap, getServerSettings, getGlobalBackupDir, settingsStore } = require('./stores')
 const { activeServers, writeStdin } = require('./state')
@@ -80,38 +80,27 @@ async function createBackup(serverDir, backupDir, serverId) {
     quiesce(serverId)
     await sleep(2000) // margen para que el mundo se vuelque a disco
   }
-  return new Promise(resolve => {
-    const output = fs.createWriteStream(outFile)
-    const archive = archiver('zip', { zlib: { level: compressionLevel() } })
-    const finish = result => {
-      if (live) resume(serverId)
-      resolve(result)
-    }
-    output.on('close', () => {
-      pruneOldBackups(outDir)
-      trackEvent('backup_created', { sizeMb: Math.round(archive.pointer() / 1024 / 1024) })
-      const server = isStr(serverId) ? getAllServersMap()[serverId] : null
-      notify('backup_done', { name: server ? server.name : path.basename(srcDir) })
-      if (isStr(serverId)) {
-        insertNotificacion(serverId, 'backup', `Backup creado: ${path.basename(outFile)}`)
-      }
-      finish({ ok: true, file: outFile, size: archive.pointer() })
+  // Compresión en un Worker thread para no bloquear el hilo principal de Electron.
+  const backupResult = await new Promise(resolve => {
+    const worker = new Worker(require.resolve('./backup-worker.js'), {
+      workerData: { srcDir, outFile, level: compressionLevel(), dirs: ['world', 'world_nether', 'world_the_end'] }
     })
-    output.on('error', err => {
-      logCrash('backup_write_error', err)
-      finish({ ok: false, error: err.message })
-    })
-    archive.on('error', err => {
-      logCrash('backup_error', err)
-      finish({ ok: false, error: err.message })
-    })
-    archive.pipe(output)
-    ;['world', 'world_nether', 'world_the_end'].forEach(dir => {
-      const full = path.join(srcDir, dir)
-      if (fs.existsSync(full)) archive.directory(full, dir)
-    })
-    archive.finalize()
+    worker.on('message', resolve)
+    worker.on('error', err => resolve({ ok: false, error: err.message }))
   })
+  if (!backupResult.ok) {
+    if (live) resume(serverId)
+    return backupResult
+  }
+  if (live) resume(serverId)
+  pruneOldBackups(outDir)
+  trackEvent('backup_created', { sizeMb: Math.round((backupResult.size || 0) / 1024 / 1024) })
+  const server = isStr(serverId) ? getAllServersMap()[serverId] : null
+  notify('backup_done', { name: server ? server.name : path.basename(srcDir) })
+  if (isStr(serverId)) {
+    insertNotificacion(serverId, 'backup', `Backup creado: ${path.basename(outFile)}`)
+  }
+  return { ok: true, file: outFile, size: backupResult.size }
 }
 
 function listBackups(backupDir) {

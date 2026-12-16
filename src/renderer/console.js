@@ -46,7 +46,7 @@ function appendLog(text, type = 'info') {
   div.textContent = text
   c.appendChild(div)
   state.consoleLines++
-  if (state.consoleLines > MAX_LINES) {
+  if (state.consoleLines > CONSOLE_DOM_LINES) {
     c.removeChild(c.firstChild)
     state.consoleLines--
   }

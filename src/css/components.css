@@ -132,54 +132,203 @@
   border-color: var(--accent);
 }
 
-/* Toasts de notificaciones (Fase 2.3) */
-.toast-container {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 9999;
+/* ═══ Buscador de servidores ═════════════════════════════════════════════ */
+.server-search {
+  position: relative;
+  min-width: 220px;
+}
+
+.server-search input {
+  width: 100%;
+  background: var(--bg0);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 8px 12px 8px 34px;
+  font-size: 13px;
+  outline: none;
+  font-family: var(--font);
+  transition:
+    border-color 0.12s,
+    box-shadow 0.12s;
+}
+
+.server-search input:hover {
+  border-color: var(--line2);
+}
+
+.server-search input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.server-search::before {
+  content: '🔍';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--text3);
+  pointer-events: none;
+  transition: color 0.12s;
+}
+
+.server-search input:focus::before,
+.server-search input:hover::before {
+  color: var(--accent);
+}
+
+.server-search.clearing::before {
+  content: '✕';
+  color: var(--danger-text);
+}
+
+/* ═══ Skeleton loading ══════════════════════════════════════════════════ */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg1) 25%, var(--bg2) 50%, var(--bg1) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+  border-radius: var(--radius);
+}
+
+.skeleton-text {
+  height: 14px;
+  border-radius: 2px;
+}
+
+.skeleton-text.short { width: 40%; }
+.skeleton-text.medium { width: 70%; }
+.skeleton-text.long { width: 100%; }
+
+.skeleton-card {
+  height: 150px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.skeleton-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.skeleton-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg3);
+}
+
+.skeleton-row {
+  height: 11px;
+  border-radius: 2px;
+  background: var(--bg3);
+}
+
+@keyframes skeleton-pulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ═══ Tooltips ════════════════════════════════════════════════════════ */
+[data-tooltip] {
+  position: relative;
+  cursor: default;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 10px;
+  font-size: 11px;
+  font-family: var(--font);
+  color: var(--text-inverse);
+  background: var(--bg0);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  white-space: nowrap;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 9999;
+  box-shadow: var(--shadow);
 }
 
-.toast {
-  min-width: 240px;
-  max-width: 360px;
-  padding: 10px 14px;
-  border: 1px solid var(--border, #444);
-  border-left: 4px solid var(--accent, #6cb43f);
-  border-radius: 8px;
-  background: var(--panel, #1e1e1e);
-  color: var(--text, #eee);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-  animation: toast-in 160ms ease-out;
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
 }
 
-.toast-title {
-  font-weight: 600;
-  font-size: 13px;
+/* ═══ Botón copiar al portapapeles ═════════════════════════════════════ */
+.btn-copy {
+  font-family: var(--pixel);
+  font-size: 10px;
+  line-height: 1;
+  padding: 6px 10px;
+  background: var(--bg3);
+  border: 2px solid var(--line2);
+  border-radius: var(--radius);
+  color: var(--text2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s,
+    transform 0.1s;
 }
 
-.toast-body {
-  margin-top: 3px;
-  font-size: 12px;
-  opacity: 0.85;
+.btn-copy:hover {
+  background: var(--bg2);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-.toast[data-type='server_crash'] {
-  border-left-color: #e2685c;
+.btn-copy:active {
+  transform: scale(0.95);
 }
 
-@keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.btn-copy.copied {
+  background: var(--accent2);
+  border-color: var(--accent3);
+  color: var(--accent-ink);
 }
+
+/* Tooltip más claro en el botón copiar */
+.btn-copy[data-tooltip]::after {
+  background: var(--bg0);
+  border-color: var(--line);
+  color: var(--text);
+}
+  transform: scale(0.95);
+}
+
+/* ═══ Indicador de ping ══════════════════════════════════════════════ */
+.ping-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ping-badge.good { color: var(--accent); border-color: var(--accent); }
+.ping-badge.med { color: var(--warn); border-color: var(--warn); }
+.ping-badge.bad { color: var(--danger-text); border-color: var(--danger-text); }
+
+/* Toasts de notificaciones (Fase 2.3) */
+.toast-container {
