@@ -114,18 +114,56 @@ function periodFilters(selectId) {
   return ms ? { desde: Date.now() - ms } : null
 }
 
+function setStatsLoading(loading) {
+  const summarySkeleton = document.getElementById('stats-summary-skeleton')
+  const summaryCards = document.getElementById('stats-summary-cards')
+  const chartSkeleton = document.getElementById('stats-chart-skeleton')
+  const chartBody = document.getElementById('stats-chart-players-day')
+  const days = document.getElementById('stats-days')
+  const playersBody = document.getElementById('stats-players-body')
+  const playersEmpty = document.getElementById('stats-players-empty')
+
+  if (summarySkeleton) summarySkeleton.classList.toggle('hidden', !loading)
+  if (summaryCards) summaryCards.classList.toggle('hidden', loading)
+  if (chartSkeleton) chartSkeleton.classList.toggle('hidden', !loading)
+  if (chartBody) chartBody.classList.toggle('hidden', loading)
+  if (days) days.classList.toggle('hidden', loading)
+
+  if (loading) {
+    if (playersEmpty) playersEmpty.classList.add('hidden')
+    if (playersBody) {
+      fill(
+        playersBody,
+        ...Array.from({ length: 4 }, () =>
+          h('tr', { class: 'skeleton-row-tr' },
+            h('td', {}, h('span', { class: 'skeleton-line skeleton-table-cell', style: 'width:70%' })),
+            h('td', {}, h('span', { class: 'skeleton-line skeleton-table-cell', style: 'width:55%' })),
+            h('td', {}, h('span', { class: 'skeleton-line skeleton-table-cell', style: 'width:35%' })),
+            h('td', {}, h('span', { class: 'skeleton-line skeleton-table-cell', style: 'width:60%' }))
+          )
+        )
+      )
+    }
+  }
+}
+
 async function loadServerStats() {
   const serverId = state.currentServerId
   if (!serverId) return
-  const chartFilters = periodFilters('stats-filter-period')
-  const playersFilters = periodFilters('stats-players-filter-period')
-  const [summary, chartSummary, players] = await Promise.all([
-    run(T('run.statsResumen'), () => window.api.getEstadisticasResumen(serverId, null), null),
-    run(T('run.statsResumen'), () => window.api.getEstadisticasResumen(serverId, chartFilters), null),
-    run(T('run.statsJugadores'), () => window.api.getEstadisticasJugadores(serverId, playersFilters), [])
-  ])
-  if (summary) renderStatsSummary(summary, chartSummary && chartSummary.dailyPlayerActivity)
-  renderStatsPlayers(players || [])
+  setStatsLoading(true)
+  try {
+    const chartFilters = periodFilters('stats-filter-period')
+    const playersFilters = periodFilters('stats-players-filter-period')
+    const [summary, chartSummary, players] = await Promise.all([
+      run(T('run.statsResumen'), () => window.api.getEstadisticasResumen(serverId, null), null),
+      run(T('run.statsResumen'), () => window.api.getEstadisticasResumen(serverId, chartFilters), null),
+      run(T('run.statsJugadores'), () => window.api.getEstadisticasJugadores(serverId, playersFilters), [])
+    ])
+    if (summary) renderStatsSummary(summary, chartSummary && chartSummary.dailyPlayerActivity)
+    renderStatsPlayers(players || [])
+  } finally {
+    setStatsLoading(false)
+  }
 }
 
 function renderStatsSummary(data, dailyActivity) {

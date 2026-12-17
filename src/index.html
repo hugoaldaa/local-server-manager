@@ -71,7 +71,7 @@
           <p class="servers-sub" id="servers-sub" data-i18n="common.loading">Cargando...</p>
         </div>
         <div class="servers-header-right">
-          <div class="server-search" data-tooltip="Buscar servidores por nombre">
+          <div class="server-search">
             <input type="text" id="server-search" placeholder="Buscar servidores…" data-i18n-placeholder="servers.searchPlaceholder" autocomplete="off" />
           </div>
           <div class="view-toggle" role="group" aria-label="Vista de servidores" data-tooltip="Cambiar vista">
@@ -83,44 +83,7 @@
       </div>
       <div class="servers-banner hidden" id="servers-banner" role="alert"></div>
       <div class="servers-grid" id="servers-grid"></div>
-      <div id="servers-skeleton" class="hidden">
-        <div class="skeleton-card">
-          <div class="skeleton-header">
-            <div class="skeleton-name">
-              <div class="skeleton-text name"></div>
-            </div>
-            <div class="skeleton-status">
-              <div class="skeleton-dot"></div>
-              <div class="skeleton-status-text"></div>
-            </div>
-          </div>
-          <div class="skeleton-row addr"></div>
-        </div>
-        <div class="skeleton-card">
-          <div class="skeleton-header">
-            <div class="skeleton-name">
-              <div class="skeleton-text name"></div>
-            </div>
-            <div class="skeleton-status">
-              <div class="skeleton-dot"></div>
-              <div class="skeleton-status-text"></div>
-            </div>
-          </div>
-          <div class="skeleton-row addr"></div>
-        </div>
-        <div class="skeleton-card">
-          <div class="skeleton-header">
-            <div class="skeleton-name">
-              <div class="skeleton-text name"></div>
-            </div>
-            <div class="skeleton-status">
-              <div class="skeleton-dot"></div>
-              <div class="skeleton-status-text"></div>
-            </div>
-          </div>
-          <div class="skeleton-row addr"></div>
-        </div>
-      </div>
+      <div id="servers-skeleton" class="servers-grid hidden" aria-hidden="true"></div>
       <div class="global-progress" id="global-progress">
         <div class="global-progress-label" id="global-progress-label"></div>
         <div class="global-progress-bar" id="global-progress-bar"></div>
@@ -218,7 +181,29 @@
 
         <section class="stats-section">
           <h3 data-i18n="stats.summary">Resumen</h3>
-          <div class="stats-cards">
+          <div id="stats-summary-skeleton" class="stats-cards hidden" aria-hidden="true">
+            <div class="stats-card skeleton-card">
+              <span class="skeleton-line skeleton-label"></span>
+              <span class="skeleton-line skeleton-value"></span>
+              <span class="skeleton-line skeleton-sub"></span>
+            </div>
+            <div class="stats-card skeleton-card">
+              <span class="skeleton-line skeleton-label"></span>
+              <span class="skeleton-line skeleton-value"></span>
+              <span class="skeleton-line skeleton-sub"></span>
+            </div>
+            <div class="stats-card skeleton-card">
+              <span class="skeleton-line skeleton-label"></span>
+              <span class="skeleton-line skeleton-value"></span>
+              <span class="skeleton-line skeleton-sub"></span>
+            </div>
+            <div class="stats-card skeleton-card">
+              <span class="skeleton-line skeleton-label"></span>
+              <span class="skeleton-line skeleton-value"></span>
+              <span class="skeleton-line skeleton-sub"></span>
+            </div>
+          </div>
+          <div class="stats-cards" id="stats-summary-cards">
             <div class="stats-card">
               <span class="stats-label" data-i18n="stats.uptime">Horas encendido</span>
               <span class="stats-value" id="stats-uptime">—</span>
@@ -242,6 +227,18 @@
           </div>
           <div class="stats-chart">
             <h3 data-i18n="stats.playersPerDay">Jugadores por día</h3>
+            <div id="stats-chart-skeleton" class="stats-chart-skeleton hidden" aria-hidden="true">
+              <div class="skeleton-line skeleton-chart-title"></div>
+              <div class="skeleton-chart-bars">
+                <span class="skeleton-line skeleton-bar" style="height:35%"></span>
+                <span class="skeleton-line skeleton-bar" style="height:60%"></span>
+                <span class="skeleton-line skeleton-bar" style="height:45%"></span>
+                <span class="skeleton-line skeleton-bar" style="height:80%"></span>
+                <span class="skeleton-line skeleton-bar" style="height:50%"></span>
+                <span class="skeleton-line skeleton-bar" style="height:70%"></span>
+                <span class="skeleton-line skeleton-bar" style="height:40%"></span>
+              </div>
+            </div>
             <div class="stats-chart-body" id="stats-chart-players-day"></div>
             <ul class="stats-days" id="stats-days"></ul>
           </div>

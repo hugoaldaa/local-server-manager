@@ -59,3 +59,6 @@ docs/screenshots/microsoft-store
 # Assets de la ficha de Microsoft Store (se regeneran con npm run store:*)
 store-assets/*
 !store-assets/README.md
+
+# Personalizaciones
+docs/PLAN_MIGRACION.md

@@ -2,27 +2,71 @@
 let serverSearchTimer = null
 let serverView = 'cards' // 'cards' | 'list'
 
+function renderServersSkeleton(view) {
+  const skeleton = document.getElementById('servers-skeleton')
+  skeleton.classList.toggle('list-view', view === 'list')
+  fill(skeleton)
+
+  if (view === 'list') {
+    for (let i = 0; i < 4; i++) {
+      skeleton.appendChild(
+        h('div', { class: 'server-list-item skeleton-card', 'aria-hidden': 'true' },
+          h('div', { class: 'server-list-item-content' },
+            h('div', { class: 'server-list-item-name' }, h('span', { class: 'skeleton-line skeleton-name' })),
+            h('div', { class: 'server-list-item-address' }, h('span', { class: 'skeleton-line skeleton-addr-value' }))
+          ),
+          h('div', { class: 'server-list-item-status skeleton-status' },
+            h('span', { class: 'skeleton-dot' }),
+            h('span', { class: 'skeleton-line skeleton-status-text' })
+          )
+        )
+      )
+    }
+    return
+  }
+
+  for (let i = 0; i < 3; i++) {
+    skeleton.appendChild(
+      h('div', { class: 'server-card skeleton-card', 'aria-hidden': 'true' },
+        h('div', { class: 'server-card-header' },
+          h('div', { class: 'server-card-name' }, h('span', { class: 'skeleton-line skeleton-name' })),
+          h('div', { class: 'server-card-status skeleton-status' },
+            h('span', { class: 'skeleton-dot' }),
+            h('span', { class: 'skeleton-line skeleton-status-text' })
+          )
+        ),
+        h('div', { class: 'server-card-address' },
+          h('span', { class: 'skeleton-line skeleton-addr-label' }),
+          h('span', { class: 'skeleton-line skeleton-addr-value' })
+        )
+      )
+    )
+  }
+}
+
 async function refreshServersGrid() {
   const skeleton = document.getElementById('servers-skeleton')
   const grid = document.getElementById('servers-grid')
   const searchInput = document.getElementById('server-search')
 
-  // Mostrar esqueleto mientras cargamos
+  // Cargar preferencia de vista guardada antes de mostrar el esqueleto
+  try {
+    const saved = await run(T('run.settings'), () => window.api.getPref('serverView'), null)
+    if (saved === 'cards' || saved === 'list') serverView = saved
+  } catch (_) {}
+
+  // Mostrar esqueleto mientras cargamos (misma estructura que la vista activa)
+  renderServersSkeleton(serverView)
   skeleton.classList.remove('hidden')
   grid.classList.add('hidden')
 
   const servers = await run(T('run.loadServers'), () => window.api.listServers(), [])
   const statusAll = (await run(T('run.serversStatus'), () => window.api.getStatusAll(), {})) || {}
   state.servers = servers
+  state.serverStatusAll = statusAll
 
   skeleton.classList.add('hidden')
   grid.classList.remove('hidden')
-
-  // Cargar preferencia de vista guardada
-  try {
-    const saved = await run(T('run.settings'), () => window.api.getPref('serverView'), null)
-    if (saved === 'cards' || saved === 'list') serverView = saved
-  } catch (_) {}
 
   const active = Object.keys(statusAll).length
   const externalCount = Object.values(statusAll).filter(s => s && s.external).length
@@ -35,14 +79,14 @@ async function refreshServersGrid() {
   // Configurar buscador (una sola vez)
   if (searchInput && !searchInput.dataset.searchInit) {
     searchInput.dataset.searchInit = '1'
-    searchInput.addEventListener('input', e => {
+    searchInput.addEventListener('input', () => {
       clearTimeout(serverSearchTimer)
-      serverSearchTimer = setTimeout(() => renderServers(statusAll), 150)
+      serverSearchTimer = setTimeout(() => renderServers(state.serverStatusAll || {}), 150)
     })
     searchInput.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         searchInput.value = ''
-        renderServers(statusAll)
+        renderServers(state.serverStatusAll || {})
       }
     })
   }
@@ -64,9 +108,8 @@ function setupViewToggle() {
       try {
         window.api.setPref('serverView', serverView)
       } catch (_) {}
-      const statusAll = {}
-      Object.values(state.servers || []).forEach(s => { statusAll[s.id] = null })
-      renderServers(statusAll)
+      renderServersSkeleton(serverView)
+      renderServers(state.serverStatusAll || {})
     }
   })
   // Aplicar clase de vista al grid
