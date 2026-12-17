@@ -4,6 +4,25 @@ Historial de versiones de **Local Server Manager**, reconstruido a partir
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.7.9 - Sync server skeleton count with real server total during load (2026-12-17)
+
+### Añadido
+
+- Nada.
+
+### Corregido
+
+- Caso donde aparecían 2 esqueletos y luego 3 servidores reales: ahora el skeleton se ajusta al total real tan pronto como se conoce.
+
+### Cambios
+
+- src/renderer/servers-ui.js: al refrescar la lista de servidores, en cuanto se obtiene la lista real se actualiza el skeleton al número real de servidores (por ejemplo 3) sin esperar al render final.
+- Se mantiene el uso del conteo real conocido (memoria/localStorage) para el arranque inicial; si no hay dato previo, se muestran pocos placeholders (2) y se corrige al cargar.
+
+### Otros
+
+- Verificado con node --check (src/renderer/servers-ui.js) y npm test completo en verde (119/119).
+
 ## v2.7.8 - Fix skeleton loader as real server card spoiler and remove search hover (2026-12-16)
 
 ### Añadido
