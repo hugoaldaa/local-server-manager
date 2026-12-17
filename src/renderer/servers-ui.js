@@ -2,13 +2,34 @@
 let serverSearchTimer = null
 let serverView = 'cards' // 'cards' | 'list'
 
-function renderServersSkeleton(view) {
+function getKnownServerCount() {
+  if (Array.isArray(state.servers) && state.servers.length > 0) return state.servers.length
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const v = parseInt(localStorage.getItem('lsm_servers_count') || '', 10)
+      if (Number.isFinite(v) && v > 0) return v
+    }
+  } catch (_) {}
+  return 0
+}
+
+function rememberServerCount(n) {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem('lsm_servers_count', String(Math.max(0, n | 0)))
+  } catch (_) {}
+}
+
+function renderServersSkeleton(view, count) {
   const skeleton = document.getElementById('servers-skeleton')
   skeleton.classList.toggle('list-view', view === 'list')
   fill(skeleton)
 
+  const n = Number.isFinite(Number(count)) ? Math.max(0, Math.min(Number(count), 12)) : 0
+  // Si no hay cantidad conocida, mostrar pocas (1-2) para no inventar tarjetas
+  const total = n > 0 ? n : (view === 'list' ? 2 : 2)
+
   if (view === 'list') {
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < total; i++) {
       skeleton.appendChild(
         h('div', { class: 'server-list-item skeleton-card', 'aria-hidden': 'true' },
           h('div', { class: 'server-list-item-content' },
@@ -25,7 +46,7 @@ function renderServersSkeleton(view) {
     return
   }
 
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < total; i++) {
     skeleton.appendChild(
       h('div', { class: 'server-card skeleton-card', 'aria-hidden': 'true' },
         h('div', { class: 'server-card-header' },
@@ -49,18 +70,30 @@ async function refreshServersGrid() {
   const grid = document.getElementById('servers-grid')
   const searchInput = document.getElementById('server-search')
 
-  // Cargar preferencia de vista guardada antes de mostrar el esqueleto
-  try {
-    const saved = await run(T('run.settings'), () => window.api.getPref('serverView'), null)
-    if (saved === 'cards' || saved === 'list') serverView = saved
-  } catch (_) {}
-
-  // Mostrar esqueleto mientras cargamos (misma estructura que la vista activa)
-  renderServersSkeleton(serverView)
+  // Mostrar esqueleto inmediatamente (usar cantidad real conocida si existe; si no, pocas)
+  const knownCount = getKnownServerCount()
+  renderServersSkeleton(serverView, knownCount)
   skeleton.classList.remove('hidden')
   grid.classList.add('hidden')
 
+  // Cargar preferencia de vista guardada y ajustar el esqueleto si hace falta
+  try {
+    const saved = await run(T('run.settings'), () => window.api.getPref('serverView'), null)
+    if (saved === 'cards' || saved === 'list') {
+      const changed = serverView !== saved
+      serverView = saved
+      if (changed) renderServersSkeleton(serverView, knownCount)
+    }
+  } catch (_) {}
+
   const servers = await run(T('run.loadServers'), () => window.api.listServers(), [])
+
+  // Ajustar skeleton al número real en cuanto lo sabemos (evita mostrar 2 cuando hay 3, etc.)
+  if (servers.length !== knownCount) {
+    renderServersSkeleton(serverView, servers.length)
+  }
+  rememberServerCount(servers.length)
+
   const statusAll = (await run(T('run.serversStatus'), () => window.api.getStatusAll(), {})) || {}
   state.servers = servers
   state.serverStatusAll = statusAll
@@ -108,7 +141,7 @@ function setupViewToggle() {
       try {
         window.api.setPref('serverView', serverView)
       } catch (_) {}
-      renderServersSkeleton(serverView)
+      renderServersSkeleton(serverView, getKnownServerCount())
       renderServers(state.serverStatusAll || {})
     }
   })
