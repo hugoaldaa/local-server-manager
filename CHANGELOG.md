@@ -4,6 +4,26 @@ Historial de versiones de **Local Server Manager**, reconstruido a partir
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.8.0 - Fix update installation on quit and restart (2026-12-18)
+
+### Añadido
+
+- Indicador interno de cierre forzado (setForceClosing) en el gestor de ventana para permitir cierres de app iniciados por el actualizador.
+
+### Corregido
+
+- Actualizaciones descargadas que no se aplicaban al cerrar y volver a abrir la app.
+- “Instalar y reiniciar” podía no completar la instalación cuando el cierre estaba interceptado por “cerrar a bandeja” o por la confirmación de servidores en ejecución.
+
+### Cambios
+
+- main/updater.js: al descargar una actualización se habilita autoInstallOnAppQuit = true; al instalar se fuerza el cierre antes de quitAndInstall.
+- main/window.js: exporta setForceClosing para que el flujo de actualización pueda omitir la intercepción de cierre (bandeja/confirmación).
+
+### Otros
+
+- Verificado con node --check y ESLint en main/updater.js y main/window.js, y npm test completo en verde (119/119).
+
 ## v2.7.9 - Sync server skeleton count with real server total during load (2026-12-17)
 
 ### Añadido
