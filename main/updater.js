@@ -1,6 +1,7 @@
 const { app, ipcMain } = require('electron')
 const { autoUpdater } = require('electron-updater')
 const { sendToRenderer } = require('./state')
+const { setForceClosing } = require('./window')
 
 // electron-updater solo soporta AppImage en Linux: los .deb/.rpm se actualizan
 // con el gestor de paquetes del sistema.
@@ -61,6 +62,8 @@ function setupAutoUpdater() {
   })
 
   autoUpdater.on('update-downloaded', info => {
+    // Si el usuario cierra la app después de descargar, permitir que se instale al salir.
+    autoUpdater.autoInstallOnAppQuit = true
     sendToRenderer('update-status', {
       status: 'ready',
       version: info.version
@@ -106,6 +109,9 @@ function registerUpdaterIpc() {
   ipcMain.handle('update:install', () => {
     if (process.windowsStore) return { ok: false, error: 'store' }
     if (!canAutoUpdate()) return { ok: false, error: 'dev' }
+    // Evita que el handler de cierre (minimizar a bandeja / confirmación por servidores activos)
+    // bloquee el reinicio que necesita el instalador para aplicar la actualización.
+    setForceClosing(true)
     autoUpdater.quitAndInstall(true, true)
     return { ok: true }
   })

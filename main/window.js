@@ -28,6 +28,10 @@ function applyWindowTheme() {
 let forceClosing = false
 let startupPageLoaded = Promise.resolve()
 
+function setForceClosing(value = true) {
+  forceClosing = !!value
+}
+
 // Carga el icono de la app de forma robusta. En el build de Linux empaquetado
 // los recursos viven dentro de app.asar y nativeImage.createFromPath puede no
 // poder leer la ruta del archivo directamente; de fallar, se lee el buffer y
@@ -194,4 +198,4 @@ function registerWindowIpc() {
   })
 }
 
-module.exports = { createWindow, loadAppUi, registerWindowIpc, quitWhenServersStopped, applyWindowTheme }
+module.exports = { createWindow, loadAppUi, registerWindowIpc, quitWhenServersStopped, applyWindowTheme, setForceClosing }

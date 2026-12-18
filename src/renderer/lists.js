@@ -1,4 +1,4 @@
-// â”€â”€â”€ Lists â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+﻿// Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬ Lists Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬Ã¢â€â‚¬
 function initLists(server) {
   const serverDir = serverDirOf(server)
   document.getElementById('wl-add').onclick = () => addToList('whitelist', serverDir)
@@ -92,14 +92,14 @@ function renderList(id, list, type, showReason = false) {
           'data-list-type': type,
           'data-name': String(name),
           'data-uuid': entry.uuid || '',
-          text: 'âœ•'
+          text: '\u2715'
         })
       )
     })
   )
 }
 
-// VÃ­a Ãºnica de escritura (#8): si el servidor estÃ¡ en marcha manda el comando
+// VÃƒÂ­a ÃƒÂºnica de escritura (#8): si el servidor estÃƒÂ¡ en marcha manda el comando
 // (vanilla resuelve UUID y persiste); si no, se escribe solo el archivo (el
 // main completa el UUID offline). Nunca ambas a la vez.
 async function listWrite(type, serverDir, list, cmd) {
@@ -147,7 +147,7 @@ async function addToList(type, serverDir) {
   if (server) loadListsTab(server)
 }
 
-// Identidad por nombre/uuid, nunca por Ã­ndice de render (#9)
+// Identidad por nombre/uuid, nunca por ÃƒÂ­ndice de render (#9)
 async function removeFromList(type, name, uuid) {
   const serverDir = state.currentServerDir
   if (!serverDir || !name) return
