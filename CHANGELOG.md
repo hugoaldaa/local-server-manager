@@ -4,6 +4,27 @@ Historial de versiones de **Local Server Manager**, reconstruido a partir
 de los tags y commits del repositorio. Formato de [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
 
 
+## v2.8.1 - Fix Fabric server download checksum handling and folder name validation (2026-12-24)
+
+### Añadido
+
+- Casos de prueba para slugify que cubren nombres reservados de Windows (CON, lpt1), puntos finales y rutas ./...
+
+### Corregido
+
+- Corregido el error de checksum que bloqueaba la descarga/instalación de servidores Fabric: cuando el proveedor no expone hash (caso de Fabric), la descarga se acepta confiando en HTTPS y en la lista de hosts permitidos, en vez de fallar.
+- Corregida la normalización de nombres de carpeta para instalaciones: se eliminan puntos/espacios finales y se evitan nombres reservados de Windows y ./.., que podían provocar errores al crear la carpeta del servidor o seleccionar la ruta de destino.
+
+### Cambios
+
+- La validación de integridad en la descarga de servidores ahora distingue entre “checksum no coincide” y “el proveedor no publica checksum”, con mensajes más claros para el usuario.
+- La vista previa de la carpeta de instalación usa la misma normalización segura del nombre que aplica el backend.
+
+### Otros
+
+- Verificación realizada: node --check en main/downloader.js, main/versions.js, src/renderer/download.js, main/window.js y preload.js; node --test test/versions.test.js (11/11 pruebas en verde).
+- Nota: no pude reproducir un fallo específico del diálogo nativo de selección de carpeta solo con el código; si persiste, conviene indicar el sistema, la ruta elegida y el mensaje exacto que muestra la app para acotarlo.
+
 ## v2.8.0 - Fix update installation on quit and restart (2026-12-18)
 
 ### Añadido

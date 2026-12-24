@@ -1,6 +1,6 @@
 {
   "name": "local-server-manager",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "description": "Local Server Manager",
   "desktopName": "Local-Server-Manager.desktop",
   "license": "MIT",
