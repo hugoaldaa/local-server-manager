@@ -38,6 +38,10 @@ test('slugify limpia caracteres inválidos y aplica fallback', () => {
   assert.equal(slugify('Mi "server": survival?/test'), 'Mi _server_ survival_test')
   assert.equal(slugify('   '), 'server')
   assert.equal(slugify('a'.repeat(100)).length, 60)
+  assert.equal(slugify('CON'), '_CON')
+  assert.equal(slugify('lpt1'), '_lpt1')
+  assert.equal(slugify('server.'), 'server')
+  assert.equal(slugify('..'), 'server')
 })
 
 test('parseVersionManifest filtra releases y ordena de más nueva a más antigua', () => {

@@ -344,19 +344,21 @@ async function installServer(cfg) {
         onProgress: ({ received, total }) => emit('download', { received, total })
       })
       emit('verify', { received: dl.received, total: dl.total })
-      // Verificar siempre antes de guardar: SHA-256 (Paper) o SHA-1 (Vanilla/Mojang).
+      // Verificar antes de guardar cuando el proveedor publica checksum.
+      // Fabric genera el jar al vuelo y no expone hash: en ese caso se confía en
+      // HTTPS + lista de hosts permitidos.
       if (target.sha256) {
         const actual = await sha256File(destPath)
         if (actual.toLowerCase() !== target.sha256.toLowerCase()) {
-          throw new Error('La descarga no superó la verificación de integridad')
+          throw new Error('La descarga está dañada (no coincide el checksum SHA-256). Inténtalo de nuevo.')
         }
       } else if (target.sha1) {
         const actual = await sha1File(destPath)
         if (actual.toLowerCase() !== target.sha1.toLowerCase()) {
-          throw new Error('La descarga no superó la verificación de integridad')
+          throw new Error('La descarga está dañada (no coincide el checksum SHA-1). Inténtalo de nuevo.')
         }
-      } else {
-        throw new Error('No hay checksum disponible para verificar la descarga')
+      } else if (provider !== 'fabric') {
+        throw new Error('No se pudo verificar la descarga porque el proveedor no publicó un checksum. Inténtalo de nuevo más tarde.')
       }
     } catch (err) {
       fs.rm(destPath, { force: true }, () => {})

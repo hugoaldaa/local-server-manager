@@ -40,12 +40,16 @@ function compareVersions(a, b) {
 
 // Nombre de carpeta seguro: sin caracteres inválidos ni rutas relativas.
 function slugify(name) {
-  const s = String(name || '')
+  let s = String(name || '')
     .trim()
     .replace(/[<>:"/\\|?*\x00-\x1f]+/g, '_')
     .replace(/\s+/g, ' ')
+    .replace(/[. ]+$/g, '')
     .slice(0, 60)
-  return s || 'server'
+  // Evita nombres reservados de directorio que rompen la resolución de ruta en Windows.
+  if (!s || s === '.' || s === '..') s = 'server'
+  if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(s)) s = '_' + s
+  return s
 }
 
 function parseVersionManifest(json) {

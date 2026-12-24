@@ -69,12 +69,15 @@ async function ensureVersions() {
 
 function folderPreview() {
   const name = document.getElementById('ms-name').value.trim() || 'server'
-  return (
-    name
-      .replace(/[<>:"/\\|?*\x00-\x1f]+/g, '_')
-      .trim()
-      .slice(0, 60) || 'server'
-  )
+  let s = name
+    .replace(/[<>:"/\\|?*\x00-\x1f]+/g, '_')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[. ]+$/g, '')
+    .slice(0, 60)
+  if (!s || s === '.' || s === '..') s = 'server'
+  if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(s)) s = '_' + s
+  return s
 }
 
 function updateInstallHint() {
