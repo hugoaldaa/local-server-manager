@@ -2,6 +2,19 @@
 let serverSearchTimer = null
 let serverView = 'cards' // 'cards' | 'list'
 
+// Mapeo de startType a texto legible (i18n)
+function serverTypeText(server) {
+  const startType = server.startType
+  if (!startType) return ''
+  const typeMap = {
+    vanilla: T('servers.title'), // usamos title genérico, se identifica por falta de startType
+    forge: T('modal.providerForge'),
+    fabric: T('modal.providerFabric'),
+    paper: T('modal.providerPaper'),
+  }
+  return typeMap[startType] || startType
+}
+
 function getKnownServerCount() {
   if (Array.isArray(state.servers) && state.servers.length > 0) return state.servers.length
   try {
@@ -205,6 +218,9 @@ function renderServersCards(servers, statusAll) {
         pingEl = h('span', { class: 'ping-badge', title: T('servers.pingChecking') }, '…')
       }
 
+      // Tipo de servidor (Fabric/Forge/Paper/Vanilla)
+      const serverTypeEl = h('span', { class: 'server-type-badge' }, serverTypeText(s))
+
       return h(
         'div',
         { class: 'server-card', 'data-server-id': s.id, 'data-color': s.color || SERVER_COLORS[0] },
@@ -212,6 +228,7 @@ function renderServersCards(servers, statusAll) {
           'div',
           { class: 'server-card-header' },
           h('div', { class: 'server-card-name', text: s.name }),
+          serverTypeEl,
           pingEl ? h('div', { class: 'server-card-ping' }, pingEl) : null,
           h(
             'div',
@@ -251,6 +268,9 @@ function renderServersList(servers, statusAll) {
         pingEl = h('span', { class: 'ping-badge' }, '…')
       }
 
+      // Tipo de servidor
+      const serverTypeEl = h('span', { class: 'server-type-badge-list' }, serverTypeText(s))
+
       return h(
         'div',
         { class: 'server-list-item', 'data-server-id': s.id },
@@ -258,6 +278,7 @@ function renderServersList(servers, statusAll) {
           'div',
           { class: 'server-list-item-content' },
           h('div', { class: 'server-list-item-name', text: s.name }),
+          serverTypeEl,
           h('div', { class: 'server-list-item-address', text: `${s.address || 'localhost'}:${s.port || 25565}` })
         ),
         h(

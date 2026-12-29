@@ -510,6 +510,10 @@ function buildServerRecord(input) {
   if (input.startType === 'forge' && isStr(input.forgeArgs)) {
     record.startType = 'forge'
     record.forgeArgs = path.resolve(input.forgeArgs)
+  } else if (input.startType === 'fabric') {
+    record.startType = 'fabric'
+  } else if (input.startType === 'paper') {
+    record.startType = 'paper'
   }
   return record
 }

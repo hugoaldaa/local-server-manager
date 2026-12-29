@@ -700,3 +700,35 @@ body.compact-view .empty-state {
   font-size: 12px;
 }
 
+/* ═══ Badge de tipo de servidor (tarjetas) ═══════════════════════════════════════════════════════════════════════ */
+.server-type-badge {
+  font-family: var(--pixel);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.server-type-badge.forge { background: #5b9dec; color: white; }
+.server-type-badge.fabric { background: #72afd6; color: white; }
+.server-type-badge.paper { background: #c56a6a; color: white; }
+.server-type-badge.vanilla { background: #6b3f99; color: white; }
+
+/* ═══ Badge de tipo de servidor (vista lista) ═══════════════════════════════════════════════════════════════════════ */
+.server-type-badge-list {
+  font-family: var(--pixel);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  margin-left: 8px;
+  white-space: nowrap;
+  color: var(--text2);
+}
+
+/* ═══ Indicador cuando no hay startType (servidor vanilla/paper genérico) ══════════════════════════════════════════════════════════════ */
+.server-type-badge:empty,
+.server-type-badge-list:empty {
+  display: none;
+}
+

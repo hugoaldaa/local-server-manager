@@ -272,6 +272,12 @@ async function installForge(cfg, versionId, finalDir, emit, ctrl) {
     const runScript = path.join(finalDir, process.platform === 'win32' ? 'run.bat' : 'run.sh')
     const jarPath = fs.existsSync(runScript) ? runScript : userJvm
 
+    // Asegurar que existe server.properties (el instalador de Forge no siempre lo crea)
+    const propsPath = path.join(finalDir, 'server.properties')
+    if (!fs.existsSync(propsPath)) {
+      fs.writeFileSync(propsPath, '# Minecraft server properties\n# Managed by Local Server Manager\n', 'utf8')
+    }
+
     const map = getAllServersMap()
     const server = buildServerRecord({
       name: cfg.name,
@@ -325,6 +331,12 @@ async function installServer(cfg) {
     const destPath = path.join(finalDir, 'server.jar')
     if (fs.existsSync(destPath)) throw new Error('Ya existe un server.jar en esa carpeta')
 
+    // Asegurar que existe server.properties (algunos instaladores no lo crean)
+    const propsPath = path.join(finalDir, 'server.properties')
+    if (!fs.existsSync(propsPath)) {
+      fs.writeFileSync(propsPath, '# Minecraft server properties\n# Managed by Local Server Manager\n', 'utf8')
+    }
+
     let target
     if (provider === 'vanilla') {
       target = await getVanillaServerUrl(versionId)
@@ -373,7 +385,8 @@ async function installServer(cfg) {
       maxRam: cfg.maxRam,
       extraArgs: cfg.extraArgs,
       color: cfg.color,
-      mcVersion: versionId
+      mcVersion: versionId,
+      startType: provider === 'forge' ? 'forge' : provider === 'fabric' ? 'fabric' : provider === 'paper' ? 'paper' : null
     })
     map[server.id] = server
     saveServerMap(map)
